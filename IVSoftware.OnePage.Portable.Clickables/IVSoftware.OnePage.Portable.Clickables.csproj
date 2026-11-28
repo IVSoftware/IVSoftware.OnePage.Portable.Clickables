@@ -1,0 +1,51 @@
+<Project>
+  <PropertyGroup>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>IVSoftware.OnePage.Portable</RootNamespace>
+    <AssemblyName>IVSoftware.OnePage.Portable.Clickables</AssemblyName>
+    <Title>IVSoftware.OnePage.Portable.Clickables</Title>
+    <PackageId>IVSoftware.OnePage.Portable.Clickables</PackageId>
+    <Description>Portable clickable gestures and sink routing for OnePage.</Description>
+    <PackageTags>onepage;portable;netstandard;prisma;clickables</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</PackageProjectUrl>
+    <BaseVersion>1.0.0</BaseVersion>
+    <VersionPrefix>$(BaseVersion)</VersionPrefix>
+    <VersionSuffix>beta.0</VersionSuffix>
+    <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <Authors>Thomas C. Gregor</Authors>
+    <Owners>IVSoftware LLC</Owners>
+    <Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageReleaseNotes>Initial 1.0.0-beta.0 package for the Prisma portable breakout. No stable API guarantee.</PackageReleaseNotes>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <None Remove="img/ivs-nuget-logo.8.png" />
+    <None Include="img/ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
