@@ -6,7 +6,7 @@ namespace IVSoftware.OnePage.Portable.StdImpl
     /// <summary>
     /// Owns clickable gestures and dispatches them through the OnePage model.
     /// </summary>
-    public class OnePageClickableImpl : OnePageMappableImpl, IOnePageClickable
+    public class OnePageClickableImpl : OPMappableImpl, IOnePageClickable
     {
         public OnePageClickableImpl() { }
 
