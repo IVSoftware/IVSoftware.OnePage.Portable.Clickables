@@ -43,6 +43,9 @@
     <ProjectReference Include="../../IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable.csproj" />
   </ItemGroup>
   <ItemGroup>
+	  <PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="../README.md" Pack="true" PackagePath="/" />
     <None Remove="img/ivs-nuget-logo.8.png" />
     <None Include="img/ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />

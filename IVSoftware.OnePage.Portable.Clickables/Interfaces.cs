@@ -11,6 +11,7 @@ namespace IVSoftware.OnePage.Portable
         event EventHandler? Pressed;
         event EventHandler? LongPressed;
         event EventHandler? Released;
+        TimeSpan LongPressDelay { get; set; }
 
         event EventHandler<OnePagePointerEventArgs>? PointerEntered;
         event EventHandler<OnePagePointerEventArgs>? PointerMoved;
@@ -26,11 +27,6 @@ namespace IVSoftware.OnePage.Portable
         bool IsPanning { get; }
 
         bool WidthTracksHeight { get; set; }
-
-        /// <summary>
-        /// Gets or sets the font, using the native font property on a platform peer.
-        /// </summary>
-        string FontFamily { get; set; }
 
         /// <summary>
         /// Dispatches clickable input and awaits its owned processing.
@@ -51,6 +47,8 @@ namespace IVSoftware.OnePage.Portable
         /// Requests current platform button flags through Framework.MouseButtonsRequest.
         /// </summary>
         OnePagePointerButton MouseButtons { get; }
+
+        Enum Glyph { get; set; }
     }
 
     /// <summary>

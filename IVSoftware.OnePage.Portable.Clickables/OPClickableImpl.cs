@@ -263,11 +263,28 @@ namespace IVSoftware.OnePage.Portable
         public OnePagePointerButton MouseButtons
             => Framework.RaiseEvent(this, new MouseButtonsRequestEventArgs()).MouseButtons;
 
+        public Enum? Glyph
+        {
+            get => _glyph;
+            set
+            {
+                if (!Equals(_glyph, value))
+                {
+                    _glyph = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        Enum? _glyph = default;
+
+
         private WatchdogTimer? _wdtLongPress;
         private bool _isPointerOver;
         private bool _suppressClick;
         private OnePagePointerEventArgs? _pressPointer;
         private OnePagePanEventArgs? _panFrame;
         private long _inputRevision;
+
+
     }
 }
