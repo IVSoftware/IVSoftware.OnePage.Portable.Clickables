@@ -1,4 +1,3 @@
-using IVSoftware.OnePage.Portable.StdImpl;
 using System.Collections.Concurrent;
 using System.Xml.Linq;
 using IVSoftware.OnePage.Portable.Events;
@@ -22,18 +21,38 @@ public sealed class Nemesis_ClickableRoutingTests
     private static readonly TimeSpan WaitLimit = TimeSpan.FromSeconds(5);
 
     [TestMethod]
+    public async Task MountedClickableRaisesLocalEventWithoutVisitingSinks()
+    {
+        var clickable = new OPClickableImpl();
+        var parent = new XElement("parent");
+        var sink = new OPClickableSinkImpl();
+        var input = new ClickableEventArgs(ClickableEventType.Clicked);
+        var clicked = false;
+        clickable.XOP.WithBoundOPID(clickable.OnePageId);
+        clickable.PXOP = parent;
+        parent.SetBoundAttributeValue(sink, "sink");
+        clickable.Clicked += (_, _) => clicked = true;
+        sink.DescendantClickableEvent += (_, _) => Assert.Fail("A local clickable must skip its model sinks.");
+
+        await clickable.PerformClickableEvent(this, input);
+
+        Assert.IsTrue(clicked);
+        Assert.IsEmpty(input.Visited);
+    }
+
+    [TestMethod]
     [DataRow(false)]
     [DataRow(true)]
     public async Task ClickAwaitsItsAncestorAndContinuesOnlyWhenUnhandled(bool handleAtParent)
     {
-        var clickable = new OnePageClickableImpl();
+        var clickable = new OPClickableSourceImpl();
         IOnePageClickable source = clickable;
         var trace = new ConcurrentQueue<string>();
         var input = new ClickableEventArgs(new EventArgs(), ClickableEventType.Clicked);
         var entered = new TaskCompletionSource<(object Source, ClickableEventArgs Args)>(
             TaskCreationOptions.RunContinuationsAsynchronously);
         var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var selfSink = new OnePageClickableSinkImpl();
+        var selfSink = new OPClickableSinkImpl();
         var parentSink = new Nemesis_AwaitingClickableSink(async (sender, e) =>
         {
             e.Handled = handleAtParent;
@@ -41,7 +60,7 @@ public sealed class Nemesis_ClickableRoutingTests
             await release.Task;
             trace.Enqueue("parent completed");
         });
-        var rootSink = new OnePageClickableSinkImpl();
+        var rootSink = new OPClickableSinkImpl();
         var parent = new XElement("parent");
         var root = new XElement("root", parent);
         clickable.XOP.WithBoundOPID(clickable.OnePageId);
@@ -83,7 +102,7 @@ public sealed class Nemesis_ClickableRoutingTests
         Assert.AreEqual(expected, actual);
         Assert.HasCount(handleAtParent ? 2 : 3, input.Visited);
 
-        void Observe(OnePageClickableSinkImpl sink, string name)
+        void Observe(OPClickableSinkImpl sink, string name)
         {
             sink.DescendantClickableEvent += (sender, e) =>
             {
@@ -98,9 +117,9 @@ public sealed class Nemesis_ClickableRoutingTests
     [TestMethod]
     public async Task RepeatedSinkBindingReportsReentryAndRelaysOnlyOnce()
     {
-        var clickable = new OnePageClickableImpl();
+        var clickable = new OPClickableSourceImpl();
         var input = new ClickableEventArgs(ClickableEventType.Clicked);
-        var sink = new OnePageClickableSinkImpl();
+        var sink = new OPClickableSinkImpl();
         var parent = new XElement("parent");
         clickable.XOP.WithBoundOPID(clickable.OnePageId);
         clickable.PXOP = parent;
@@ -140,7 +159,7 @@ public sealed class Nemesis_ClickableRoutingTests
     /// - Authorship: Nemesis; peer verification alongside the handwritten suite.
     /// </remarks>
     private sealed class Nemesis_AwaitingClickableSink(Func<object, ClickableEventArgs, Task> work)
-        : OnePageClickableSinkImpl
+        : OPClickableSinkImpl
     {
         public override async Task SinkClickableEvent(object sender, ClickableEventArgs e)
         {

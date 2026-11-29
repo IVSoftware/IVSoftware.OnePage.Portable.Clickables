@@ -1,7 +1,7 @@
 using IVSoftware.OnePage.Portable.Events;
 using IVSoftware.Portable.Common.Exceptions;
 
-namespace IVSoftware.OnePage.Portable.StdImpl
+namespace IVSoftware.OnePage.Portable
 {
     /// <summary>
     /// Records sink visits and relays descendant input once per event.
@@ -11,7 +11,7 @@ namespace IVSoftware.OnePage.Portable.StdImpl
     /// This relay owns no asynchronous flow. Specializations await any flow they own
     /// through SinkClickableEvent without adding completion state to the event args.
     /// </remarks>
-    public class OnePageClickableSinkImpl : IOnePageClickableSink
+    public class OPClickableSinkImpl : IOnePageClickableSink
     {
         /// <summary>
         /// Notifies subscribers on the first visit and reports reentry through Common.

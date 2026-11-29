@@ -1,4 +1,3 @@
-using IVSoftware.OnePage.Portable.StdImpl;
 using System.ComponentModel;
 using System.Xml.Linq;
 using IVSoftware.OnePage.Portable.Events;
@@ -18,12 +17,12 @@ public sealed class Nemesis_ClickableInteropTests
     [TestMethod]
     public void ModifiersRequestsCurrentFlagsForTheActualClickableOnEveryRead()
     {
-        IOnePageClickable clickable = new OnePageClickableImpl();
+        IOnePageClickable clickable = new OPClickableImpl();
         Assert.AreEqual(default(OnePageModifier), clickable.Modifiers);
 
         var requested = OnePageModifier.Control | OnePageModifier.Shift;
         var requests = new List<(object? Sender, ModifiersRequestEventArgs Args)>();
-        Framework.ModifiersRequest += OnModifiersRequest;
+        Framework.FrameworkEventRaised += OnModifiersRequest;
         try
         {
             Assert.AreEqual(requested, clickable.Modifiers);
@@ -37,15 +36,18 @@ public sealed class Nemesis_ClickableInteropTests
         }
         finally
         {
-            Framework.ModifiersRequest -= OnModifiersRequest;
+            Framework.FrameworkEventRaised -= OnModifiersRequest;
         }
 
         Assert.AreEqual(default(OnePageModifier), clickable.Modifiers);
 
-        void OnModifiersRequest(object? sender, ModifiersRequestEventArgs e)
+        void OnModifiersRequest(object? sender, EventArgs e)
         {
-            requests.Add((sender, e));
-            e.Modifiers = requested;
+            if (ReferenceEquals(sender, clickable) && e is ModifiersRequestEventArgs request)
+            {
+                requests.Add((sender, request));
+                request.Modifiers = requested;
+            }
         }
     }
 
@@ -108,9 +110,16 @@ public sealed class Nemesis_ClickableInteropTests
     /// </remarks>
     private sealed class Nemesis_ClickablePlatform : IOnePagePlatformContext
     {
-        public Nemesis_ClickablePlatform() => PortableContext = new OnePageClickableImpl(this);
+        public Nemesis_ClickablePlatform()
+        {
+            PortableContext = new OPClickableImpl(this);
+            PortableContext.PropertyChanged += (sender, e) =>
+            {
+                if (e is PortablePropertyChangedEventArgs) PropertyChanged?.Invoke(sender, e);
+            };
+        }
 
-        public OnePageClickableImpl PortableContext { get; }
+        public OPClickableImpl PortableContext { get; }
         public IOnePagePlatformContext PlatformContext => this;
         public Enum OnePageId
         {
@@ -126,7 +135,7 @@ public sealed class Nemesis_ClickableInteropTests
         public DualKeyLookup? DKL => PortableContext.DKL;
         IOnePagePortableContext IOnePageMappable.PortableContext => PortableContext;
 
-        IOnePagePortableContext? IOnePagePlatformContext.PortableContext
+        IOnePagePortableContext IOnePagePlatformContext.PortableContext
         {
             get => PortableContext;
             set
@@ -140,7 +149,5 @@ public sealed class Nemesis_ClickableInteropTests
 
         public void Emit(PlatformPropertyChangedEventArgs e) => PropertyChanged?.Invoke(this, e);
 
-        void IOnePagePlatformContext.OnPortablePropertyChanged(object? sender, PortablePropertyChangedEventArgs e)
-            => PropertyChanged?.Invoke(sender, e);
     }
 }

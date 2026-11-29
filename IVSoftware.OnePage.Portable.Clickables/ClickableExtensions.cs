@@ -14,7 +14,7 @@ internal static class ClickableExtensions
     /// Routes a clickable event through XML ancestry until a sink handles it.
     /// </summary>
     internal static async Task WalkSinksAsync(
-        this IOnePageMappable source,
+        this IOnePageClickableSource source,
         ClickableEventArgs e)
     {
         foreach (XElement ancestor in source.XOP.AncestorsAndSelf())

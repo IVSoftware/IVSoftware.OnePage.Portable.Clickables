@@ -1,4 +1,3 @@
-using IVSoftware.OnePage.Portable.StdImpl;
 using System.Diagnostics;
 using IVSoftware.OnePage.Portable.Events;
 
@@ -19,7 +18,7 @@ public sealed class Nemesis_ClickableGestureTests
     [TestMethod]
     public async Task HeadlessGesturesRaiseTheMatchingEventsWithTheirOriginalArguments()
     {
-        var clickable = new OnePageClickableImpl { LongPressDelay = SettlementTimeout };
+        var clickable = new OPClickableImpl { LongPressDelay = SettlementTimeout };
         IOnePageClickable source = clickable;
         Assert.IsNull(clickable.PlatformContext);
         Assert.IsNull(clickable.XOP.Parent);
@@ -66,7 +65,7 @@ public sealed class Nemesis_ClickableGestureTests
     [TestMethod]
     public async Task RepeatedPressRestartsTheWatchdogAndRaisesOneLongPress()
     {
-        var clickable = new OnePageClickableImpl();
+        var clickable = new OPClickableImpl();
         var watchdog = clickable.WDTLongPress;
         Assert.AreEqual(TimeSpan.FromMilliseconds(400), clickable.LongPressDelay);
         Assert.AreEqual(clickable.LongPressDelay, watchdog.Interval);
@@ -113,7 +112,7 @@ public sealed class Nemesis_ClickableGestureTests
     [TestMethod]
     public async Task ReleaseCancelsAnArmedWatchdogWithoutPublishingLongPress()
     {
-        var clickable = new OnePageClickableImpl { LongPressDelay = TimeSpan.FromSeconds(1) };
+        var clickable = new OPClickableImpl { LongPressDelay = TimeSpan.FromSeconds(1) };
         var watchdog = clickable.WDTLongPress;
         var cancelled = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var longPressCount = 0;
@@ -139,7 +138,7 @@ public sealed class Nemesis_ClickableGestureTests
         }
     }
 
-    private static async Task AwaitLongPressEpochAsync(OnePageClickableImpl clickable)
+    private static async Task AwaitLongPressEpochAsync(OPClickableImpl clickable)
     {
         await clickable.WDTLongPress;
     }
