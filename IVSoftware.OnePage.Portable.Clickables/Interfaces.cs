@@ -13,16 +13,6 @@ namespace IVSoftware.OnePage.Portable
         event EventHandler? Released;
         TimeSpan LongPressDelay { get; set; }
 
-        event EventHandler<OnePagePointerEventArgs>? PointerEntered;
-        event EventHandler<OnePagePointerEventArgs>? PointerMoved;
-        event EventHandler<OnePagePointerEventArgs>? PointerExited;
-        event EventHandler<OnePagePointerEventArgs>? PointerProximityChanged;
-
-        event EventHandler<OnePagePanEventArgs>? PanStarted;
-        event EventHandler<OnePagePanEventArgs>? PanUpdated;
-        event EventHandler<OnePagePanEventArgs>? PanCompleted;
-        event EventHandler<OnePagePanEventArgs>? PanCanceled;
-
         bool WidthTracksHeight { get; set; }
 
         /// <summary>
@@ -37,15 +27,6 @@ namespace IVSoftware.OnePage.Portable
         /// Otherwise PanStarted supplies Origin and OriginMouseButtons.
         /// </remarks>
         Task PerformClickableEvent(object? sender, ClickableEventArgs e);
-
-        OnePageModifier Modifiers { get; }
-
-        /// <summary>
-        /// Requests current platform button flags through Framework.MouseButtonsRequest.
-        /// </summary>
-        OnePagePointerButton PointerButtons { get; }
-
-        Enum Glyph { get; set; }
     }
 
     /// <summary>
