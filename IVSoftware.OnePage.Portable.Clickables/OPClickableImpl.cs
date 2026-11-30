@@ -196,20 +196,6 @@ namespace IVSoftware.OnePage.Portable
         }
         private bool _widthTracksHeight;
 
-        public string FontFamily
-        {
-            get => _fontFamily;
-            set
-            {
-                if (!Equals(_fontFamily, value))
-                {
-                    _fontFamily = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-        private string _fontFamily = "onepage-icons";
-
         OnePageModifier IOnePageClickable.Modifiers
             => Framework.RaiseEvent(this, new ModifiersRequestEventArgs()).Modifiers;
 
@@ -260,7 +246,7 @@ namespace IVSoftware.OnePage.Portable
         /// <summary>
         /// Requests fresh platform button flags for this clickable through the framework.
         /// </summary>
-        public OnePagePointerButton MouseButtons
+        public OnePagePointerButton PointerButtons
             => Framework.RaiseEvent(this, new MouseButtonsRequestEventArgs()).MouseButtons;
 
         public Enum? Glyph
@@ -284,7 +270,6 @@ namespace IVSoftware.OnePage.Portable
         private OnePagePointerEventArgs? _pressPointer;
         private OnePagePanEventArgs? _panFrame;
         private long _inputRevision;
-
 
     }
 }

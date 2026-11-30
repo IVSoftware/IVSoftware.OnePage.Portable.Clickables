@@ -23,9 +23,6 @@ namespace IVSoftware.OnePage.Portable
         event EventHandler<OnePagePanEventArgs>? PanCompleted;
         event EventHandler<OnePagePanEventArgs>? PanCanceled;
 
-        bool IsPointerOver { get; }
-        bool IsPanning { get; }
-
         bool WidthTracksHeight { get; set; }
 
         /// <summary>
@@ -46,7 +43,7 @@ namespace IVSoftware.OnePage.Portable
         /// <summary>
         /// Requests current platform button flags through Framework.MouseButtonsRequest.
         /// </summary>
-        OnePagePointerButton MouseButtons { get; }
+        OnePagePointerButton PointerButtons { get; }
 
         Enum Glyph { get; set; }
     }
