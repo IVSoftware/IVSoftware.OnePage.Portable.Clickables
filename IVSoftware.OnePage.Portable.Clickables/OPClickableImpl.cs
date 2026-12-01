@@ -20,6 +20,10 @@ namespace IVSoftware.OnePage.Portable
         {
         }
 
+        public new IOnePageClickable? PlatformContext
+        {
+            get => (IOnePageClickable?)base.PlatformContext;
+        }
         public event EventHandler? Clicked;
         public event EventHandler? Pressed;
         public event EventHandler? LongPressed;
@@ -30,7 +34,6 @@ namespace IVSoftware.OnePage.Portable
             switch (e.EventType)
             {
                 case ClickableEventType.Pressed:
-                    WDTLongPress.StartOrRestart();
                     Pressed?.Invoke(this, e);
                     break;
                 case ClickableEventType.Clicked:
@@ -40,7 +43,6 @@ namespace IVSoftware.OnePage.Portable
                     LongPressed?.Invoke(sender, e);
                     break;
                 case ClickableEventType.Released:
-                    WDTLongPress.Cancel();
                     Released?.Invoke(this, e);
                     break;
                 default:
@@ -90,14 +92,15 @@ namespace IVSoftware.OnePage.Portable
                 if (_wdtLongPress is null)
                 {
                     _wdtLongPress = new WatchdogTimer { Interval = LongPressDelay };
-                    _wdtLongPress.RanToCompletion += async (sender, _) =>
+                    WDTLongPress.RanToCompletion += async (sender, _) =>
                     {
                         await PerformClickableEvent(
                             sender,
                             new ClickableEventArgs(ClickableEventType.LongPressed));
                     };
+                    Pressed += (sender, e) => WDTLongPress.StartOrRestart();
+                    Released += (sender, e) => WDTLongPress.Cancel();
                 }
-
                 return _wdtLongPress;
             }
         }
