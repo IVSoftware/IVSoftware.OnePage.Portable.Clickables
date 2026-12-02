@@ -1,5 +1,6 @@
 using IVSoftware.OnePage.Portable.Attributes;
 using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.PCI;
 
 namespace IVSoftware.OnePage.Portable
 {
@@ -13,8 +14,6 @@ namespace IVSoftware.OnePage.Portable
         event EventHandler? Released;
         TimeSpan LongPressDelay { get; set; }
 
-        bool WidthTracksHeight { get; set; }
-
         /// <summary>
         /// Dispatches clickable input and awaits its owned processing.
         /// </summary>
@@ -27,6 +26,20 @@ namespace IVSoftware.OnePage.Portable
         /// Otherwise PanStarted supplies Origin and OriginMouseButtons.
         /// </remarks>
         Task PerformClickableEvent(object? sender, ClickableEventArgs e);
+
+        bool WidthFollowsHeight { get; set; }
+
+        bool IsLongPress { get; }
+
+        PCIAuthorityDictionary PCIAuthorities { get; }
+    }
+
+    [OnePageDerivedType(false)]
+    public interface IOnePageButton : IOnePageClickable
+    {
+        Enum? Glyph { get; set; }
+
+        bool WidthTracksHeight { get; set; }
     }
 
     /// <summary>
