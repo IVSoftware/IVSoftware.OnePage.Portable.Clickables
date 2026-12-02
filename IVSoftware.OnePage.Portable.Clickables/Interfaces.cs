@@ -5,7 +5,6 @@ using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable
 {
-
     [OnePageDerivedType(false)]
     public interface IOnePageClickable : IOnePageMappable
     {

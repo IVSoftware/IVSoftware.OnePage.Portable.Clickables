@@ -37,16 +37,19 @@ namespace IVSoftware.OnePage.Portable
             {
                 case ClickableEventType.Pressed:
                     IsLongPress = false;
+                    WDTLongPress.StartOrRestart();
                     Pressed?.Invoke(this, e);
                     break;
                 case ClickableEventType.Clicked:
                     Clicked?.Invoke(this, e);
                     break;
                 case ClickableEventType.LongPressed:
+                    _wdtLongPress?.Cancel();
                     IsLongPress = true;
-                    LongPressed?.Invoke(sender, e);
+                    LongPressed?.Invoke(this, e);
                     break;
                 case ClickableEventType.Released:
+                    _wdtLongPress?.Cancel();
                     Released?.Invoke(this, e);
                     break;
                 default:
@@ -148,8 +151,6 @@ namespace IVSoftware.OnePage.Portable
                             sender,
                             new ClickableEventArgs(ClickableEventType.LongPressed));
                     };
-                    Pressed += (sender, e) => WDTLongPress.StartOrRestart();
-                    Released += (sender, e) => WDTLongPress.Cancel();
                 }
                 return _wdtLongPress;
             }
