@@ -2,6 +2,7 @@ using IVSoftware.OnePage.Portable.Events;
 using IVSoftware.Portable;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable
 {
@@ -52,11 +53,27 @@ namespace IVSoftware.OnePage.Portable
                     break;
             }
 
-            if (this is IOnePageClickableSource source && source.XOP.Parent is not null)
+            if (this is IOnePageClickableSource opsrce)
             {
-                await source.WalkSinksAsync(e);
+                await WalkSinksAsync(e);
             }
         }
+
+        private async Task WalkSinksAsync(ClickableEventArgs e)
+        {
+            foreach (XElement ancestor in XOP.AncestorsAndSelf())
+            {
+                if (ancestor.To<IOnePageClickableSink>() is { } sink)
+                {
+                    await sink.SinkClickableEvent(this, e);
+                    if (e.Handled)
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+
 
         /// <summary>
         /// Reports whether the current press reached the long-press threshold.

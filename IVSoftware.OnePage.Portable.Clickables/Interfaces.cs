@@ -1,6 +1,7 @@
 using IVSoftware.OnePage.Portable.Attributes;
 using IVSoftware.OnePage.Portable.Events;
 using IVSoftware.OnePage.Portable.PCI;
+using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable
 {
@@ -41,11 +42,21 @@ namespace IVSoftware.OnePage.Portable
     }
 
     /// <summary>
-    /// Adds awaited model sink routing to a clickable.
+    /// Provisions the hidden WalkSinksAsync capability of IOnePageClickable implementers.
     /// </summary>
     [OnePageDerivedType(false)]
     public interface IOnePageClickableSource : IOnePageClickable
-    { }
+    {
+        /// <summary>
+        /// Crawl the model for IOnePageClickableSink instances.
+        /// </summary>
+        /// <remarks>
+        /// - The canonical OnePageClickableImpl already has the ability
+        ///   in PerformClickableEvent to walk the model.
+        /// - For ad hoc performance purposes, this can be turned on an off.
+        /// </remarks>
+        bool EnableWalk { get; }
+    }
 
     /// <summary>
     /// Acts as a clickable sink, optionally intercepting or reacting to click
