@@ -34,12 +34,14 @@ namespace IVSoftware.OnePage.Portable
             switch (e.EventType)
             {
                 case ClickableEventType.Pressed:
+                    IsLongPress = false;
                     Pressed?.Invoke(this, e);
                     break;
                 case ClickableEventType.Clicked:
                     Clicked?.Invoke(this, e);
                     break;
                 case ClickableEventType.LongPressed:
+                    IsLongPress = true;
                     LongPressed?.Invoke(sender, e);
                     break;
                 case ClickableEventType.Released:
@@ -55,6 +57,27 @@ namespace IVSoftware.OnePage.Portable
                 await source.WalkSinksAsync(e);
             }
         }
+
+        /// <summary>
+        /// Reports whether the current press reached the long-press threshold.
+        /// </summary>
+        /// <remarks>
+        /// The value survives release so a following click can observe it.
+        /// The next press resets it.
+        /// </remarks>
+        public bool IsLongPress
+        {
+            get => _isLongPress;
+            private set
+            {
+                if (_isLongPress != value)
+                {
+                    _isLongPress = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        private bool _isLongPress;
 
         public bool WidthTracksHeight
         {

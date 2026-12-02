@@ -27,8 +27,6 @@ namespace IVSoftware.OnePage.Portable
         /// </remarks>
         Task PerformClickableEvent(object? sender, ClickableEventArgs e);
 
-        bool WidthFollowsHeight { get; set; }
-
         bool IsLongPress { get; }
 
         PCIAuthorityDictionary PCIAuthorities { get; }
