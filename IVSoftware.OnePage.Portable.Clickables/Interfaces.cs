@@ -11,7 +11,7 @@ namespace IVSoftware.OnePage.Portable
     {
         event EventHandler? Clicked;
         event EventHandler? Pressed;
-        event EventHandler? LongPressed;
+        event EventHandler<ClickableEventArgs>? LongPressed;
         event EventHandler? Released;
         TimeSpan LongPressDelay { get; set; }
 
@@ -30,6 +30,8 @@ namespace IVSoftware.OnePage.Portable
 
         bool IsLongPress { get; }
 
+        bool IsOnePageClickableSource { get; set; }
+
         PCIAuthorityDictionary PCIAuthorities { get; }
     }
 
@@ -39,23 +41,6 @@ namespace IVSoftware.OnePage.Portable
         Enum? Glyph { get; set; }
 
         bool WidthTracksHeight { get; set; }
-    }
-
-    /// <summary>
-    /// Provisions the hidden WalkSinksAsync capability of IOnePageClickable implementers.
-    /// </summary>
-    [OnePageDerivedType(false)]
-    public interface IOnePageClickableSource : IOnePageClickable
-    {
-        /// <summary>
-        /// Crawl the model for IOnePageClickableSink instances.
-        /// </summary>
-        /// <remarks>
-        /// - The canonical OnePageClickableImpl already has the ability
-        ///   in PerformClickableEvent to walk the model.
-        /// - For ad hoc performance purposes, this can be turned on an off.
-        /// </remarks>
-        bool EnableWalk { get; }
     }
 
     /// <summary>

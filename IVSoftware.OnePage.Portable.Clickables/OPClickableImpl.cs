@@ -13,6 +13,7 @@ namespace IVSoftware.OnePage.Portable
     {
         public OPClickableImpl() { }
 
+
         /// <summary>
         /// Creates the portable clickable on the platform peer's existing XOP.
         /// </summary>
@@ -27,7 +28,7 @@ namespace IVSoftware.OnePage.Portable
         }
         public event EventHandler? Clicked;
         public event EventHandler? Pressed;
-        public event EventHandler? LongPressed;
+        public event EventHandler<ClickableEventArgs>? LongPressed;
         public event EventHandler? Released;
 
         public async Task PerformClickableEvent(object? sender, ClickableEventArgs e)
@@ -52,14 +53,23 @@ namespace IVSoftware.OnePage.Portable
                     this.ThrowHard<NotSupportedException>($"The {e.EventType.ToFullKey()} case is not supported.");
                     break;
             }
-
-            if (this is IOnePageClickableSource opsrce)
-            {
-                await WalkSinksAsync(e);
-            }
         }
 
-        private async Task WalkSinksAsync(ClickableEventArgs e)
+        public bool IsOnePageClickableSource
+        {
+            get => _isOnePageClickableSource;
+            set
+            {
+                if (!Equals(_isOnePageClickableSource, value))
+                {
+                    _isOnePageClickableSource = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        bool _isOnePageClickableSource = false;
+
+        protected virtual async Task WalkSinksAsync(ClickableEventArgs e)
         {
             foreach (XElement ancestor in XOP.AncestorsAndSelf())
             {
