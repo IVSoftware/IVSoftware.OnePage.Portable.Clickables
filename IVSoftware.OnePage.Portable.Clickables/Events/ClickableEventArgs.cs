@@ -79,5 +79,9 @@ namespace IVSoftware.OnePage.Portable.Events
         /// The standard sink walker neither populates nor consults this set.
         /// </remarks>
         public HashSet<IOnePageClickableSink> Visited { get; } = new();
+
+        private SemaphoreSlim _sslim = new(1, 1);
+
+        
     }
 }

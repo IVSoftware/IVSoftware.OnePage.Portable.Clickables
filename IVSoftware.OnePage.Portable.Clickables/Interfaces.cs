@@ -25,7 +25,7 @@ namespace IVSoftware.OnePage.Portable
         /// captures the original position and buttons before pan recognition.
         /// Otherwise PanStarted supplies Origin and OriginMouseButtons.
         /// </remarks>
-        Task PerformClickableEvent(object? sender, ClickableEventArgs e);
+        void PerformClickableEvent(object? sender, ClickableEventArgs e);
 
         bool IsLongPress { get; }
 

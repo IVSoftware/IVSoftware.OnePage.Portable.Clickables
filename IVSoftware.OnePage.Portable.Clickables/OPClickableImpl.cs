@@ -31,7 +31,7 @@ namespace IVSoftware.OnePage.Portable
         public event EventHandler<ClickableEventArgs>? LongPressed;
         public event EventHandler? Released;
 
-        public async Task PerformClickableEvent(object? sender, ClickableEventArgs e)
+        public void PerformClickableEvent(object? sender, ClickableEventArgs e)
         {
             switch (e.EventType)
             {
@@ -147,7 +147,7 @@ namespace IVSoftware.OnePage.Portable
                     _wdtLongPress = new WatchdogTimer { Interval = LongPressDelay };
                     WDTLongPress.RanToCompletion += async (sender, _) =>
                     {
-                        await PerformClickableEvent(
+                        PerformClickableEvent(
                             sender,
                             new ClickableEventArgs(ClickableEventType.LongPressed));
                     };
