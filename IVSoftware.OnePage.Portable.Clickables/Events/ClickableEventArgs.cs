@@ -10,14 +10,6 @@ namespace IVSoftware.OnePage.Portable.Events
         Clicked,
         LongPressed,
         Released,
-        PointerEntered,
-        PointerMoved,
-        PointerExited,
-        PointerProximityChanged,
-        PanStarted,
-        PanUpdated,
-        PanCompleted,
-        PanCanceled,
     }
 
     [Flags]
@@ -37,7 +29,7 @@ namespace IVSoftware.OnePage.Portable.Events
     /// returned Tasks; these args own no TaskCompletionSource or completion signal.
     /// Setting Result or Handled describes the input but does not complete the flow.
     /// </remarks>
-    public class ClickableEventArgs : EventArgs
+    public partial class ClickableEventArgs : EventArgs
     {
         public ClickableEventArgs(ClickableEventType eventType)
             : this(Empty, eventType) { }
@@ -78,10 +70,6 @@ namespace IVSoftware.OnePage.Portable.Events
         /// A repeated visit is a reentry fault reported through Common.ThrowHard.
         /// The standard sink walker neither populates nor consults this set.
         /// </remarks>
-        public HashSet<IOnePageClickableSink> Visited { get; } = new();
-
-        private SemaphoreSlim _sslim = new(1, 1);
-
-        
+        public HashSet<IOnePageClickableSink> Visited { get; } = new();       
     }
 }
