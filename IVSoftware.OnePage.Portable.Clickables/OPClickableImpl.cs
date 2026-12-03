@@ -9,23 +9,8 @@ namespace IVSoftware.OnePage.Portable
     /// <summary>
     /// Owns portable clickable state and gesture dispatch.
     /// </summary>
-    public class OPClickableImpl : OPMappableImpl, IOnePageClickable
+    public partial class OPClickableImpl : OPMappableImpl, IOnePageClickable
     {
-        public OPClickableImpl() { }
-
-
-        /// <summary>
-        /// Creates the portable clickable on the platform peer's existing XOP.
-        /// </summary>
-        public OPClickableImpl(IOnePagePlatformContext platformContext)
-            : base((platformContext ?? throw new ArgumentNullException(nameof(platformContext))))
-        {
-        }
-
-        public new IOnePageClickable? PlatformContext
-        {
-            get => (IOnePageClickable?)base.PlatformContext;
-        }
         public event EventHandler? Clicked;
         public event EventHandler? Pressed;
         public event EventHandler<ClickableEventArgs>? LongPressed;
@@ -157,6 +142,5 @@ namespace IVSoftware.OnePage.Portable
         }
 
         private WatchdogTimer? _wdtLongPress;
-
     }
 }
