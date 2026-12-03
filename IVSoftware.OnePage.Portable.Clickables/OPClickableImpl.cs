@@ -1,6 +1,7 @@
 using IVSoftware.OnePage.Portable.Events;
 using IVSoftware.Portable;
 using IVSoftware.Portable.Common.Exceptions;
+using IVSoftware.Portable.Xml.Linq;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.Xml.Linq;
 
@@ -18,6 +19,12 @@ namespace IVSoftware.OnePage.Portable
 
         public void PerformClickableEvent(object? sender, ClickableEventArgs e)
         {
+            if (IsOnePageClickableSource)
+            {
+                WalkSinks(e);
+            }
+
+
             switch (e.EventType)
             {
                 case ClickableEventType.Pressed:
@@ -40,6 +47,36 @@ namespace IVSoftware.OnePage.Portable
                 default:
                     this.ThrowHard<NotSupportedException>($"The {e.EventType.ToFullKey()} case is not supported.");
                     break;
+            }
+        }
+
+        protected virtual void WalkSinks(ClickableEventArgs e)
+        {
+            foreach (
+                var sink in
+                XOP.Attributes()
+                .OfType<XBoundAttribute>()
+                .Select(attribute => attribute.Tag)
+                .OfType<IOnePageClickableSink>()
+                .Where(_ => !ReferenceEquals(_, this))
+                .ToArray())
+            {
+                sink.SinkClickableEvent(this, e);
+                if (e.Handled)
+                {
+                    return;
+                }
+            }
+            foreach (XElement ancestor in XOP.Ancestors())
+            {
+                if (ancestor.To<IOnePageClickableSink>() is { } sink)
+                {
+                    sink.SinkClickableEvent(this, e);
+                    if (e.Handled)
+                    {
+                        break;
+                    }
+                }
             }
         }
 
@@ -110,18 +147,20 @@ namespace IVSoftware.OnePage.Portable
 
         public TimeSpan LongPressDelay
         {
-            get => _longPressDelay;
+            get => _longPressedDelay;
             set
             {
-                if (_longPressDelay != value)
+                // Minimum value is clamped
+                if (value >= MINIMUM_LONG_PRESSED_DELAY && !Equals(_longPressedDelay, value))
                 {
-                    _longPressDelay = value;
+                    _longPressedDelay = value;
                     WDTLongPress.Interval = value;
                     OnPropertyChanged();
                 }
             }
         }
-        private TimeSpan _longPressDelay = TimeSpan.FromSeconds(0.4);
+        TimeSpan _longPressedDelay = TimeSpan.FromSeconds(0.5);
+        readonly TimeSpan MINIMUM_LONG_PRESSED_DELAY = TimeSpan.FromSeconds(2.5);
 
         public WatchdogTimer WDTLongPress
         {

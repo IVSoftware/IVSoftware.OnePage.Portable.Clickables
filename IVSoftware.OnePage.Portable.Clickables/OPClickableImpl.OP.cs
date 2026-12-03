@@ -31,7 +31,10 @@ namespace IVSoftware.OnePage.Portable
         public OPClickableImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
-            XOP.SetBoundAttributeValue(this, StdOnePageXAttributeName.opclickable);
+            if(this.TryGetIMappableDerived(out var iop))
+            {
+
+            }
         }
 
         /// <summary>
