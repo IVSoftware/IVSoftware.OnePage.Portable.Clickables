@@ -16,7 +16,7 @@ namespace IVSoftware.OnePage.Portable
         /// <summary>
         /// Notifies subscribers on the first visit and reports reentry through Common.
         /// </summary>
-        public virtual Task SinkClickableEvent(object sender, ClickableEventArgs e)
+        public virtual void SinkClickableEvent(object sender, ClickableEventArgs e)
         {
             if (e.Visited.Add(this))
             {
@@ -27,8 +27,6 @@ namespace IVSoftware.OnePage.Portable
                 this.ThrowHard<InvalidOperationException>(
                     "CRITICAL FAULT: Unexpected Reentry");
             }
-
-            return Task.CompletedTask;
         }
 
         /// <summary>
