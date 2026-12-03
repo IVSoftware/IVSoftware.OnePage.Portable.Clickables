@@ -52,29 +52,21 @@ namespace IVSoftware.OnePage.Portable
 
         protected virtual void WalkSinks(ClickableEventArgs e)
         {
-            foreach (
-                var sink in
-                XOP.Attributes()
-                .OfType<XBoundAttribute>()
-                .Select(attribute => attribute.Tag)
-                .OfType<IOnePageClickableSink>()
-                .Where(_ => !ReferenceEquals(_, this))
-                .ToArray())
+            foreach (var xop in XOP.AncestorsAndSelf())
             {
-                sink.SinkClickableEvent(this, e);
-                if (e.Handled)
-                {
-                    return;
-                }
-            }
-            foreach (XElement ancestor in XOP.Ancestors())
-            {
-                if (ancestor.To<IOnePageClickableSink>() is { } sink)
+                var sinks = xop.Attributes()
+                    .OfType<XBoundAttribute>()
+                    .Select(attribute => attribute.Tag)
+                    .OfType<IOnePageClickableSink>()
+                    .Where(sink => !ReferenceEquals(sink, this))
+                    .ToArray();
+
+                foreach (var sink in sinks)
                 {
                     sink.SinkClickableEvent(this, e);
                     if (e.Handled)
                     {
-                        break;
+                        return;
                     }
                 }
             }
@@ -93,21 +85,6 @@ namespace IVSoftware.OnePage.Portable
             }
         }
         bool _isOnePageClickableSource = false;
-
-        protected virtual async Task WalkSinksAsync(ClickableEventArgs e)
-        {
-            foreach (XElement ancestor in XOP.AncestorsAndSelf())
-            {
-                if (ancestor.To<IOnePageClickableSink>() is { } sink)
-                {
-                    await sink.SinkClickableEvent(this, e);
-                    if (e.Handled)
-                    {
-                        break;
-                    }
-                }
-            }
-        }
 
 
         /// <summary>

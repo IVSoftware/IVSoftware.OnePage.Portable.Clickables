@@ -11,14 +11,10 @@ namespace IVSoftware.OnePage.Portable
 
     public enum OPClickableId { Create, }
 
-    public interface IOPClickable
-    : IOnePageMappable
-    { }
-
     /// <summary>
     /// Owns this component's portable behavior through the shared mappable base.
     /// </summary>
-    public partial class OPClickableImpl : OPMappableImpl, IOPClickable
+    public partial class OPClickableImpl : OPMappableImpl, IOnePageClickable
     {
         /// <summary>
         /// Discovers the platform peer through the shared construction pipeline.
@@ -31,18 +27,21 @@ namespace IVSoftware.OnePage.Portable
         public OPClickableImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
-            if(this.TryGetIMappableDerived(out var iop))
+            if (
+                this.GetDerivedIMappable() 
+                is { IsInterface: true } type
+                && type == typeof(IOnePageClickable))
             {
-
+                XOP.SetBoundAttributeValue(this, StdOnePageXAttributeName.opclickable);
             }
         }
 
         /// <summary>
         /// Exposes the platform peer through the shared component contract.
         /// </summary>
-        public new IOPClickable? PlatformContext
+        public new IOnePageClickable? PlatformContext
         {
-            get => (IOPClickable?)base.PlatformContext;
+            get => (IOnePageClickable?)base.PlatformContext;
         }
 
         /// <summary>
