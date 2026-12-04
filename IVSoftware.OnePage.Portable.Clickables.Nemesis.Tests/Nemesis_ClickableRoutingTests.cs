@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Xml.Linq;
-using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.Portable.Common.Exceptions;
 using IVSoftware.Portable.Disposable;
 using IVSoftware.Portable.Xml.Linq;

@@ -1,8 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace IVSoftware.OnePage.Portable.Events
+namespace IVSoftware.OnePage.Portable.Clickables.Events
 {
     public enum ClickableEventType
     {

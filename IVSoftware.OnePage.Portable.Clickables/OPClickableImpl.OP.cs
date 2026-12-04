@@ -1,12 +1,13 @@
-﻿using IVSoftware.OnePage.Portable.Enums;
-using IVSoftware.OnePage.Portable.PCI;
+using IVSoftware.OnePage.Portable.Mappable.Enums;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
 
-namespace IVSoftware.OnePage.Portable
+namespace IVSoftware.OnePage.Portable.Clickables
 {
 
     public enum OPClickableId { Create, }

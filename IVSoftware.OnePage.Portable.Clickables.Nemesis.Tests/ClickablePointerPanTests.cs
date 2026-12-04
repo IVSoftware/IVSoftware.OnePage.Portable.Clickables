@@ -1,5 +1,6 @@
 using System.Xml.Linq;
-using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 
 namespace IVSoftware.OnePage.Portable.Clickables.Nemesis.Tests;

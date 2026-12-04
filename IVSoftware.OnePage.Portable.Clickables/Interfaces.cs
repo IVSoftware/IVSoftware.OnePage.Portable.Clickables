@@ -1,9 +1,11 @@
-using IVSoftware.OnePage.Portable.Attributes;
-using IVSoftware.OnePage.Portable.Events;
-using IVSoftware.OnePage.Portable.PCI;
+using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Mappable.PCI;
 using System.Xml.Linq;
 
-namespace IVSoftware.OnePage.Portable
+namespace IVSoftware.OnePage.Portable.Clickables
 {
     [OnePageDerivedType(false)]
     public interface IOnePageClickable : IOnePageMappable
@@ -73,8 +75,21 @@ namespace IVSoftware.OnePage.Portable
         /// </summary>
         event EventHandler<ClickableEventArgs>? DescendantClickableEvent;
     }
-
-    public interface IClickableStack : IOnePageConfigurable
-    { }
-
+    /// <summary>
+    /// Represents a dynamically configurable stack of clickable event sources.
+    /// </summary>
+    /// <remarks>
+    /// The stack can be reconfigured at any time using the ConfigureStack methods, which define the active enum type
+    /// used to construct the clickable sources. An optional modal result sink may be provided to override the default
+    /// ancestry-based routing behavior.
+    /// </remarks>
+    public interface IOnePageClickableStack
+        : IOnePageConfigurable
+    {
+        /// <summary>
+        /// Has a value when the respective Row or Column 
+        /// config contains ALL values of T and ONLY values of T.
+        /// </summary>
+        Type? StackConfig { get; }
+    }
 }

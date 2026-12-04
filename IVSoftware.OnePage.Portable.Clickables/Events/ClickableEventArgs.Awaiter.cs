@@ -1,6 +1,6 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
-namespace IVSoftware.OnePage.Portable.Events
+namespace IVSoftware.OnePage.Portable.Clickables.Events
 {
     partial class ClickableEventArgs
     {

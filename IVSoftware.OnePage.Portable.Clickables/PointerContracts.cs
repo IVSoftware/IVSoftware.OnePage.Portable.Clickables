@@ -1,4 +1,4 @@
-namespace IVSoftware.OnePage.Portable;
+namespace IVSoftware.OnePage.Portable.Clickables;
 
 /// <summary>
 /// Represents a position or displacement in logical units.

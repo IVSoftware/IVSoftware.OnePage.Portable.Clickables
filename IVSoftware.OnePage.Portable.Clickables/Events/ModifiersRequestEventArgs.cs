@@ -1,4 +1,4 @@
-﻿namespace IVSoftware.OnePage.Portable.Events;
+namespace IVSoftware.OnePage.Portable.Clickables.Events;
 
 /// <summary>
 /// Carries the platform's input modifiers for a synchronous request.

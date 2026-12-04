@@ -1,5 +1,6 @@
 using System.Diagnostics;
-using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Clickables.Events;
 
 namespace IVSoftware.OnePage.Portable.Clickables.Nemesis.Tests;
 

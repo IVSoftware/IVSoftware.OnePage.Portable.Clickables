@@ -1,9 +1,9 @@
-﻿using IVSoftware.Portable;
+using IVSoftware.Portable;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace IVSoftware.OnePage.Portable
+namespace IVSoftware.OnePage.Portable.Clickables
 {
     partial class OPButtonImpl
     {

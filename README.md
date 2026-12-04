@@ -25,7 +25,7 @@ Package ID: IVSoftware.OnePage.Portable.Clickables
 
 Version: 1.0.0-beta.0
 
-Owns OnePageClickableImpl, OnePageClickableSinkImpl, and the internal XML sink walker, extracted from Mappable without changing their namespaces or behavior. Shared interfaces, input event arguments, and modifier declarations remain in Mappable.
+Owns OPClickableImpl, OPButtonImpl, OPClickableSinkImpl, clickable contracts, input event arguments, and the internal XML sink walker. The shared Mappable contracts and model foundation remain in Portable Mappable.
 
 Targets .NET Standard 2.0 and has no native UI dependency. Sibling projects under OnePage (Prisma) define the source-development arrangement. Local builds do not establish package validation or publication.
 
@@ -35,3 +35,16 @@ Clickables source project and runs through its executable MSTest runner. The
 sibling Mappable checkout supplies the existing foundation project reference.
 The suite retains sequential execution because modifier requests use shared
 framework state.
+
+
+## Namespace policy
+
+The package and its CLR namespace are plural: `IVSoftware.OnePage.Portable.Clickables`.
+Individual types remain singular, such as `OPClickableImpl` and `OPButtonImpl`.
+Input event types live in `.Clickables.Events`. The Mappable foundation uses
+`IVSoftware.OnePage.Portable.Mappable` and its existing functional subnamespaces.
+
+These source-development namespaces replace the former shared root namespaces.
+Consumers must update their imports when adopting this source revision.
+The MAUI Clickables peer registers the portable namespaces for the common OnePage
+XAML URI; this portable library retains no MAUI dependency.

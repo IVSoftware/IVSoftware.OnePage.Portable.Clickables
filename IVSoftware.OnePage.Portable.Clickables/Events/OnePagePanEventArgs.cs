@@ -1,4 +1,4 @@
-namespace IVSoftware.OnePage.Portable.Events;
+namespace IVSoftware.OnePage.Portable.Clickables.Events;
 
 /// <summary>
 /// Carries one observation of a continuous gesture owned from press through settlement.

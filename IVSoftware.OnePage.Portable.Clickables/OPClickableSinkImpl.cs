@@ -1,7 +1,8 @@
-using IVSoftware.OnePage.Portable.Events;
+using IVSoftware.OnePage.Portable.Mappable.Events;
+using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.Portable.Common.Exceptions;
 
-namespace IVSoftware.OnePage.Portable
+namespace IVSoftware.OnePage.Portable.Clickables
 {
     /// <summary>
     /// Records sink visits and relays descendant input once per event.

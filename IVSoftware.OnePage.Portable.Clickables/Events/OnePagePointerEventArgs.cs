@@ -1,4 +1,4 @@
-namespace IVSoftware.OnePage.Portable.Events;
+namespace IVSoftware.OnePage.Portable.Clickables.Events;
 
 /// <summary>
 /// Carries a pointer observation and its sampled button state.

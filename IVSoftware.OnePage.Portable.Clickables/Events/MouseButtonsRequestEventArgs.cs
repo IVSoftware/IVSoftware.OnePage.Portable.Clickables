@@ -1,4 +1,4 @@
-namespace IVSoftware.OnePage.Portable.Events;
+namespace IVSoftware.OnePage.Portable.Clickables.Events;
 
 /// <summary>
 /// Carries the platform's button flags for a synchronous request.
