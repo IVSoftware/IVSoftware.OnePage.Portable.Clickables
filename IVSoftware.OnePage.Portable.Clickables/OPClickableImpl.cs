@@ -28,26 +28,45 @@ namespace IVSoftware.OnePage.Portable
             switch (e.EventType)
             {
                 case ClickableEventType.Pressed:
-                    IsLongPress = false;
-                    WDTLongPress.StartOrRestart();
-                    Pressed?.Invoke(this, e);
+                    WDTLongPressed.StartOrRestart();
+                    OnPressed(e);
                     break;
                 case ClickableEventType.Clicked:
-                    Clicked?.Invoke(this, e);
+                    OnClicked(e);
                     break;
                 case ClickableEventType.LongPressed:
-                    _wdtLongPress?.Cancel();
+                    WDTLongPressed?.Cancel();
                     IsLongPress = true;
-                    LongPressed?.Invoke(this, e);
+                    OnLongPressed(e);
                     break;
                 case ClickableEventType.Released:
                     _wdtLongPress?.Cancel();
-                    Released?.Invoke(this, e);
+                    OnReleased(e);                    
                     break;
                 default:
                     this.ThrowHard<NotSupportedException>($"The {e.EventType.ToFullKey()} case is not supported.");
                     break;
             }
+        }
+
+        protected virtual void OnPressed(ClickableEventArgs e)
+        {
+            Pressed?.Invoke(this, e);
+        }
+
+        protected virtual void OnClicked(ClickableEventArgs e)
+        {
+            Clicked?.Invoke(this, e);
+        }
+
+        protected virtual void OnLongPressed(ClickableEventArgs e)
+        {
+            LongPressed?.Invoke(this, e);
+        }
+
+        protected virtual void OnReleased(ClickableEventArgs e)
+        {
+            Released?.Invoke(this, e);
         }
 
         protected virtual void WalkSinks(ClickableEventArgs e)
@@ -131,22 +150,22 @@ namespace IVSoftware.OnePage.Portable
                 if (value >= MINIMUM_LONG_PRESSED_DELAY && !Equals(_longPressedDelay, value))
                 {
                     _longPressedDelay = value;
-                    WDTLongPress.Interval = value;
+                    WDTLongPressed.Interval = value;
                     OnPropertyChanged();
                 }
             }
         }
         TimeSpan _longPressedDelay = TimeSpan.FromSeconds(0.5);
-        readonly TimeSpan MINIMUM_LONG_PRESSED_DELAY = TimeSpan.FromSeconds(2.5);
+        readonly TimeSpan MINIMUM_LONG_PRESSED_DELAY = TimeSpan.FromSeconds(0.25);
 
-        public WatchdogTimer WDTLongPress
+        public WatchdogTimer WDTLongPressed
         {
             get
             {
                 if (_wdtLongPress is null)
                 {
                     _wdtLongPress = new WatchdogTimer { Interval = LongPressDelay };
-                    WDTLongPress.RanToCompletion += async (sender, _) =>
+                    WDTLongPressed.RanToCompletion += async (sender, _) =>
                     {
                         PerformClickableEvent(
                             sender,
