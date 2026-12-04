@@ -15,11 +15,11 @@ namespace IVSoftware.OnePage.Portable
         TimeSpan LongPressDelay { get; set; }
 
         /// <summary>
-        /// Dispatches clickable input and awaits its owned processing.
+        /// Dispatches clickable input through its source and sinks.
         /// </summary>
         /// <remarks>
-        /// The returned task settles after local processing and any sink routing
-        /// owned by the source. ClickableEventArgs carries handling state and results.
+        /// Dispatch runs synchronously. ClickableEventArgs carries handling state and
+        /// results and can track asynchronous work registered by a handler.
         /// Pointer event kinds carry OnePagePointerEventArgs in NativeEventArgs;
         /// pan event kinds carry OnePagePanEventArgs. A pointer payload on Pressed
         /// captures the original position and buttons before pan recognition.
@@ -34,7 +34,9 @@ namespace IVSoftware.OnePage.Portable
         PCIAuthorityDictionary PCIAuthorities { get; }
     }
 
-    [OnePageDerivedType(false)]
+    /// <summary>
+    /// Describes the portable behavior shared by OnePage button peers.
+    /// </summary>
     public interface IOnePageButton : IOnePageClickable
     {
         Enum? Glyph { get; set; }

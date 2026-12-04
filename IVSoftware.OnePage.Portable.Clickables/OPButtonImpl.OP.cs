@@ -1,0 +1,56 @@
+﻿using IVSoftware.OnePage.Portable;
+using IVSoftware.OnePage.Portable.Enums;
+using IVSoftware.OnePage.Portable.PCI;
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using System.ComponentModel;
+
+namespace IVSoftware.OnePage.Portable
+{
+    public enum OPButtonId { Create, }
+
+    /// <summary>
+    /// Owns this component's portable behavior through the shared mappable base.
+    /// </summary>
+    public partial class OPButtonImpl : OPClickableImpl, IOnePageButton
+    {
+        /// <summary>
+        /// Discovers the platform peer through the shared construction pipeline.
+        /// </summary>
+        public OPButtonImpl() : this(null) { }
+
+        /// <summary>
+        /// Retains the supplied platform peer without discovering another.
+        /// </summary>
+        public OPButtonImpl(IOnePagePlatformContext? platformContext)
+            : base(platformContext)
+        {
+            if (
+                this.GetDerivedIMappable()
+                is { IsInterface: true } type
+                && type == typeof(IOnePageButton))
+            {
+                XOP.SetBoundAttributeValue(this, StdOnePageXAttributeName.opbutton);
+            }
+        }
+
+        /// <summary>
+        /// Exposes the platform peer through the shared component contract.
+        /// </summary>
+        public new IOnePageButton? PlatformContext
+        {
+            get => (IOnePageButton?)base.PlatformContext;
+        }
+
+        /// <summary>
+        /// Keeps component-specific reactions within the shared property authority epoch.
+        /// </summary>
+        protected override void OnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            var auth = PCIAuthorities[e.PropertyName ?? string.Empty];
+            using (auth.RequestAuthority(Provenance.Portable))
+            {
+                base.OnPropertyChanged(sender, e);
+            }
+        }
+    }
+}
