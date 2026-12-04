@@ -165,6 +165,7 @@ namespace IVSoftware.OnePage.Portable
                 if (_wdtLongPress is null)
                 {
                     _wdtLongPress = new WatchdogTimer { Interval = LongPressDelay };
+                    WDTLongPressed.EpochInitialized += (sender, e) => IsLongPress = false;
                     WDTLongPressed.RanToCompletion += async (sender, _) =>
                     {
                         PerformClickableEvent(
