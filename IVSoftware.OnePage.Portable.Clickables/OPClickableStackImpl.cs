@@ -21,7 +21,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// <summary>
     /// Owns this component's portable behavior through the shared mappable base.
     /// </summary>
-    public partial class OPClickableStackImpl : OPMappableImpl, IOnePageClickableStack
+    public partial class OPClickableStackImpl 
+        : OPMappableImpl
+        , IOnePageClickableStack
     {
         /// <summary>
         /// Discovers the platform peer through the shared construction pipeline.
