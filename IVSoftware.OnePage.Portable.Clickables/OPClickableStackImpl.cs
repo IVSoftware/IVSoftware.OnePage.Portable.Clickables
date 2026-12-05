@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
+using System.Runtime.CompilerServices;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -61,25 +62,35 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public Type? StackConfig => _stackConfig;
         Type? _stackConfig;
 
+        /// <summary>
+        /// Signals completed configuration after the portable model and platform composition are updated.
+        /// </summary>
+        public event EventHandler? ConfigurationChanged;
 
         public void Configure<T>() where T : struct, Enum => Configure(typeof(T));
 
-        public void Configure(Type? type)
+        public void Configure(Type type)
         {
             var auth = PCIAuthorities[nameof(Configure)];
-            using (auth.RequestAuthority(Provenance.Portable))
+            using (auth.RequestAuthority(
+                Provenance.Portable,
+                properties: new()
+                {
+                    { nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), () => ConfigurationChanged?.Invoke(this, EventArgs.Empty) }
+                }))
             {
                 ConfigurePortable(type);
                 if (auth.Authority == Provenance.Portable)
                 {
                     PlatformContext?.Configure(type);
+                    ConfigurationChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
         }
 
-        private void ConfigurePortable(Type? type)
+        private void ConfigurePortable(Type type)
         {
-            if (type is not null && !type.IsEnum)
+            if (!type.IsEnum)
             {
                 this.ThrowHard<ArgumentException>("A stack configuration must be an enum type.");
                 return;
