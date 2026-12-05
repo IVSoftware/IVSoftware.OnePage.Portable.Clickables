@@ -8,7 +8,8 @@ using System.Xml.Linq;
 namespace IVSoftware.OnePage.Portable.Clickables
 {
     [OnePageDerivedType(false)]
-    public interface IOnePageClickable : IOnePageMappable
+    public interface IOnePageClickable 
+        : IOnePageMappable
     {
         event EventHandler? Clicked;
         event EventHandler? Pressed;
@@ -39,7 +40,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// <summary>
     /// Describes the portable behavior shared by OnePage button peers.
     /// </summary>
-    public interface IOnePageButton : IOnePageClickable
+    public interface IOnePageButton
+        : IOnePageMappable
+        , IOnePageClickable
     {
         Enum? Glyph { get; set; }
 
@@ -84,7 +87,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// ancestry-based routing behavior.
     /// </remarks>
     public interface IOnePageClickableStack
-        : IOnePageConfigurable
+        : IOnePageMappable
+        , IOnePageConfigurable
     {
         /// <summary>
         /// Has a value when the respective Row or Column 
