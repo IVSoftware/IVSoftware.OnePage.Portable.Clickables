@@ -7,7 +7,6 @@ using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
-    [OnePageDerivedType(false)]
     public interface IOnePageClickable 
         : IOnePageMappable
     {
@@ -53,7 +52,6 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// Acts as a clickable sink, optionally intercepting or reacting to click
     /// events bubbling up from XML-bound OnePageClickable descendants.
     /// </summary>
-    [OnePageDerivedType(false)]
     public interface IOnePageClickableSink
     {
         /// <summary>
