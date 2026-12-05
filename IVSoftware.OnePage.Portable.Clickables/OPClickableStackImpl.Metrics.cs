@@ -70,9 +70,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
             + Math.Max(ButtonMargin.Bottom, ContainerPadding.Bottom);
 
         /// <summary>
-        /// Reserves one horizontal row for Blank and no rows for Empty or null.
+        /// Reserves one horizontal row for Blank or active buttons; Empty and null collapse.
         /// </summary>
-        public int RowCount => StackConfig == typeof(Blank) ? 1 : 0;
+        public int RowCount => StackConfig == typeof(Blank) || Buttons.Count > 0 ? 1 : 0;
 
         /// <summary>
         /// Publishes the reserved height without requiring child clickables.

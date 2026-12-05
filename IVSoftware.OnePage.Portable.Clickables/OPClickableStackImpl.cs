@@ -1,4 +1,6 @@
 using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using System.Reflection;
 using IVSoftware.OnePage.Portable.Clickables.Enums;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable.Enums;
@@ -48,6 +50,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
             get => (IOnePageClickableStack?)base.PlatformContext;
         }
 
+        /// <summary>
+        /// Projects active button membership and order from this stack's XML children.
+        /// </summary>
+        public IReadOnlyList<OPButtonImpl> Buttons => XOP.Elements()
+            .Select(element => element.To<OPButtonImpl>())
+            .OfType<OPButtonImpl>()
+            .ToArray();
+
         public Type? StackConfig => _stackConfig;
         Type? _stackConfig;
 
@@ -69,19 +79,42 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
         private void ConfigurePortable(Type? type)
         {
-            if (type is not null && type != typeof(Blank) && type != typeof(Empty))
+            if (type is not null && !type.IsEnum)
             {
-                this.ThrowHard<NotSupportedException>(
-                    "OPClickableStack currently supports Blank and Empty configurations.");
+                this.ThrowHard<ArgumentException>("A stack configuration must be an enum type.");
                 return;
             }
-            if (!Equals(_stackConfig, type))
+            if (Equals(_stackConfig, type))
             {
-                _stackConfig = type;
-                OnPropertyChanged(nameof(StackConfig));
-                OnPropertyChanged(nameof(RowCount));
-                OnPropertyChanged(nameof(StackHeight));
+                return;
             }
+
+            var previous = Buttons.ToDictionary(button => button.OnePageId);
+            var members = type is null ? Array.Empty<Enum>() : Enum.GetValues(type)
+                .Cast<Enum>()
+                .Distinct()
+                .Where(member => member.GetType().GetField(member.ToString())
+                    ?.IsDefined(typeof(OnePageIgnoreAttribute), false) != true)
+                .ToArray();
+            var buttons = members.Select(member => previous.TryGetValue(member, out var existing)
+                ? existing
+                : new OPButtonImpl { OnePageId = member, IsOnePageClickableSource = true })
+                .ToArray();
+
+            // Complete the XML composition before notifying either peer's subscribers.
+            foreach (var button in previous.Values)
+            {
+                button.XOP.Remove();
+            }
+            foreach (var button in buttons)
+            {
+                XOP.Add(button.XOP);
+            }
+            _stackConfig = type;
+            OnPropertyChanged(nameof(StackConfig));
+            OnPropertyChanged(nameof(Buttons));
+            OnPropertyChanged(nameof(RowCount));
+            OnPropertyChanged(nameof(StackHeight));
         }
     }
 }
