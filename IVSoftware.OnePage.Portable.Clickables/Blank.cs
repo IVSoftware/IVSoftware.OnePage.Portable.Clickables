@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace IVSoftware.OnePage.Maui.Clickables.Enums
+namespace IVSoftware.OnePage.Portable.Clickables.Enums
 {
     /// <summary>
     /// A stack configuration value that "populates" a clickable 

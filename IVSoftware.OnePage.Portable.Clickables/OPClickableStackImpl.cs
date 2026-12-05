@@ -1,8 +1,10 @@
 using IVSoftware.OnePage.Portable.Mappable;
+using IVSoftware.OnePage.Portable.Clickables.Enums;
 using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
+using IVSoftware.Portable.Common.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -46,34 +48,40 @@ namespace IVSoftware.OnePage.Portable.Clickables
             get => (IOnePageClickableStack?)base.PlatformContext;
         }
 
-        public Type? StackConfig => throw new NotImplementedException();
+        public Type? StackConfig => _stackConfig;
+        Type? _stackConfig;
 
 
-        public void Configure<T>() where T : struct, Enum
+        public void Configure<T>() where T : struct, Enum => Configure(typeof(T));
+
+        public void Configure(Type? type)
         {
-            var auth = PortableContext.PCIAuthorities[nameof(Configure) ?? string.Empty];
+            var auth = PCIAuthorities[nameof(Configure)];
             using (auth.RequestAuthority(Provenance.Portable))
             {
-                ConfigurePortable();
+                ConfigurePortable(type);
                 if (auth.Authority == Provenance.Portable)
                 {
-                    PlatformContext?.Configure<T>();
+                    PlatformContext?.Configure(type);
                 }
             }
         }
 
-        public void Configure(Type? type)
+        private void ConfigurePortable(Type? type)
         {
-            var auth = PortableContext.PCIAuthorities[nameof(Configure) ?? string.Empty];
-            using (auth.RequestAuthority(Provenance.Portable))
+            if (type is not null && type != typeof(Blank) && type != typeof(Empty))
             {
-                ConfigurePortable();
-                PlatformContext?.Configure(type);
+                this.ThrowHard<NotSupportedException>(
+                    "OPClickableStack currently supports Blank and Empty configurations.");
+                return;
             }
-        }
-        private void ConfigurePortable()
-        {
-
+            if (!Equals(_stackConfig, type))
+            {
+                _stackConfig = type;
+                OnPropertyChanged(nameof(StackConfig));
+                OnPropertyChanged(nameof(RowCount));
+                OnPropertyChanged(nameof(StackHeight));
+            }
         }
     }
 }
