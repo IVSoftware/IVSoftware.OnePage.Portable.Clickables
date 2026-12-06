@@ -138,10 +138,13 @@ namespace IVSoftware.OnePage.Portable.Clickables
         }
 
         /// <summary>
-        /// Overrides row sizing with a positive viewport fraction; null preserves styled sizing.
+        /// Overrides each visible row's height with a viewport fraction; null preserves native styling.
         /// </summary>
         /// <remarks>
-        /// For example, 0.07 requests seven percent, clamped to a 48–72 DIP row.
+        /// The height of each row when visible, regardless of the number of rows.
+        /// For example, 0.07 requests seven percent, clamped to 48–72 DIPs per complete row.
+        /// Row count affects total stack height, not the requested height of each row.
+        /// Native HeightRequest sizes an entire control and is not an equivalent property.
         /// Nonfinite and nonpositive requests leave the previous setting intact.
         /// </remarks>
         public double? AutoRowHeight

@@ -37,6 +37,40 @@ The suite retains sequential execution because modifier requests use shared
 framework state.
 
 
+## Clickable command context
+
+`ClickableCommandContext` carries a descendant clickable event into an application
+command without a platform dependency. Its getter-only `Sender` retains the
+event sender; `EventArgs` retains the original `ClickableEventArgs` instance.
+Commands can inspect the sender's OnePage identity and event type, and mutate
+the original arguments' Handled or Result to participate in the ongoing dispatch.
+
+The MAUI stack supplies the same context instance to CanExecute and Execute
+through its bindable `ItemClickedCommand`. All descendant event types are
+forwarded; selecting which to handle remains with the command. Handling the
+original event short-circuits the sink walk at that stack. Otherwise, ancestor
+sinks, including the application's top-level sink, retain their existing role.
+
+## Clickable stack row sizing
+
+`IOnePageClickableStack.AutoRowHeight` describes **the height of each row when
+visible, regardless of the number of rows**. It is the sole stack-specific height
+setting; `ButtonHeight` has been retired.
+
+The nullable value is a viewport fraction: `0.07` requests seven percent of the
+owning viewport height, clamped to 48–72 DIPs per complete row including vertical
+spacing. Row count affects total stack height without changing the height of an
+individual row. The current stack reserves zero or one horizontal row.
+
+`null` disables the override. Computed row and button dimensions are also null
+while auto sizing is off or no valid viewport is available, leaving measurement
+and sizing to the native presentation's current styles. An empty stack collapses;
+Blank reserves a styled row or the computed viewport-sized row.
+
+This per-row contract has no direct native XAML equivalent. A platform control's
+`HeightRequest` describes its entire height. The MAUI adapter exposes the custom
+`AutoRowHeight` as a bindable property for XAML consumers.
+
 ## Namespace policy
 
 The package and its CLR namespace are plural: `IVSoftware.OnePage.Portable.Clickables`.

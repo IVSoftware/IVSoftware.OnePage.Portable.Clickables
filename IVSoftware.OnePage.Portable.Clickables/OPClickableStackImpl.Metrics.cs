@@ -6,29 +6,6 @@ namespace IVSoftware.OnePage.Portable.Clickables
     public partial class OPClickableStackImpl
     {
         /// <summary>
-        /// Retains Hello World's minimum button height in logical layout units.
-        /// </summary>
-        public double ButtonMinimumHeight => 25;
-
-        /// <summary>
-        /// Retains styled button sizing while a viewport override is active.
-        /// </summary>
-        public double ButtonHeight
-        {
-            get => _buttonHeight;
-            set
-            {
-                var height = Math.Max(ButtonMinimumHeight, value);
-                if (!Equals(_buttonHeight, height))
-                {
-                    _buttonHeight = height;
-                    OnMetricsChanged();
-                }
-            }
-        }
-        double _buttonHeight = 50;
-
-        /// <summary>
         /// Supplies the button spacing that participates in row height.
         /// </summary>
         public EdgeSpacing ButtonMargin
@@ -63,18 +40,18 @@ namespace IVSoftware.OnePage.Portable.Clickables
         EdgeSpacing _containerPadding;
 
         /// <summary>
-        /// Reserves the complete row, including spacing, using styling or the viewport override.
+        /// Computes one visible row's height independently of row count; null delegates to native styling.
         /// </summary>
-        public double RowHeight => AutoRowHeight is double fraction && _viewportHeight > 0
+        public double? RowHeight => AutoRowHeight is double fraction && _viewportHeight > 0
             ? Math.Max(48, Math.Min(72, _viewportHeight * fraction))
-            : ButtonHeight + VerticalSpacing;
+            : null;
 
         /// <summary>
-        /// Fits a square button inside the reserved row without changing its styled baseline.
+        /// Fits a square button inside the viewport-sized row; null preserves native styling.
         /// </summary>
-        public double EffectiveButtonHeight => AutoRowHeight.HasValue && _viewportHeight > 0
-            ? Math.Max(0, RowHeight - VerticalSpacing)
-            : ButtonHeight;
+        public double? EffectiveButtonHeight => RowHeight is double height
+            ? Math.Max(0, height - VerticalSpacing)
+            : null;
 
         private double VerticalSpacing => Math.Max(ButtonMargin.Top, ContainerPadding.Top)
             + Math.Max(ButtonMargin.Bottom, ContainerPadding.Bottom);
@@ -110,9 +87,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public int RowCount => StackConfig == typeof(Blank) || Buttons.Count > 0 ? 1 : 0;
 
         /// <summary>
-        /// Publishes the reserved height without requiring child clickables.
+        /// Collapses empty stacks and otherwise requests the viewport-sized row when enabled.
         /// </summary>
-        public double StackHeight => RowCount * RowHeight;
+        public double? StackHeight => RowCount == 0 ? 0 : RowCount * RowHeight;
 
         private void OnMetricsChanged([CallerMemberName] string? propertyName = null)
         {

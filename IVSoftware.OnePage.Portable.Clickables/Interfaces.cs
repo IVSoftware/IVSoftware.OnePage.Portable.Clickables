@@ -96,8 +96,15 @@ namespace IVSoftware.OnePage.Portable.Clickables
         Type? StackConfig { get; }
 
         /// <summary>
-        /// Overrides row sizing with a viewport fraction, or leaves styling in control when null.
+        /// Overrides each visible row's height with a viewport fraction; null leaves styling in control.
         /// </summary>
+        /// <remarks>
+        /// The height of each row when visible, regardless of the number of rows.
+        /// A value of 0.07 requests seven percent of the viewport, clamped to 48–72 DIPs
+        /// per complete row including spacing. Row count does not divide this height.
+        /// There is no direct native XAML counterpart: a control's HeightRequest
+        /// describes its total height rather than the height of each row.
+        /// </remarks>
         double? AutoRowHeight { get; set; }
     }
 }
