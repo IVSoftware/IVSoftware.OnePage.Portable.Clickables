@@ -1,0 +1,40 @@
+using IVSoftware.OnePage.Portable.Clickables.Events;
+using System.Windows.Input;
+
+namespace IVSoftware.OnePage.Portable.Clickables
+{
+    public partial class OPClickableStackImpl
+    {
+        /// <summary>
+        /// Retains the command executed for descendant input independently of platform presentation.
+        /// </summary>
+        /// <remarks>
+        /// Null disables command execution. The portable stack subscribes once to its
+        /// descendant event during construction and owns CanExecute and Execute.
+        /// Commands receive the original event arguments and choose whether to handle them.
+        /// </remarks>
+        public ICommand? ItemClickedCommand
+        {
+            get => _itemClickedCommand;
+            set
+            {
+                if (!ReferenceEquals(_itemClickedCommand, value))
+                {
+                    _itemClickedCommand = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        ICommand? _itemClickedCommand;
+
+        private void OnDescendantClickableEvent(object? sender, ClickableEventArgs e)
+        {
+            var command = ItemClickedCommand;
+            var context = new ClickableCommandContext(sender, e);
+            if (command?.CanExecute(context) == true)
+            {
+                command.Execute(context);
+            }
+        }
+    }
+}

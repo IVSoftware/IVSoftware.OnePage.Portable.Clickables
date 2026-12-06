@@ -45,11 +45,22 @@ event sender; `EventArgs` retains the original `ClickableEventArgs` instance.
 Commands can inspect the sender's OnePage identity and event type, and mutate
 the original arguments' Handled or Result to participate in the ongoing dispatch.
 
-The MAUI stack supplies the same context instance to CanExecute and Execute
-through its bindable `ItemClickedCommand`. All descendant event types are
-forwarded; selecting which to handle remains with the command. Handling the
-original event short-circuits the sink walk at that stack. Otherwise, ancestor
-sinks, including the application's top-level sink, retain their existing role.
+`IOnePageClickableStack.ItemClickedCommand` is a nullable `ICommand`, defaulting
+to null. `OPClickableStackImpl` retains it, publishes property changes, and owns
+execution. It subscribes once to its own `DescendantClickableEvent` during
+construction, creates one context per event, and supplies that same instance to
+CanExecute and, when allowed, Execute. Execution works through the portable sink
+without a native control or a platform command bridge.
+
+All descendant event types are forwarded; selecting which to handle remains
+with the command. Handling the original event short-circuits the sink walk at
+that stack. Otherwise, ancestor sinks, including the application's top-level
+sink, retain their existing role.
+
+MAUI exposes a bindable wrapper through the existing PCI stream. WinForms and
+other portable consumers can assign an existing ICommand implementation through
+the interface. No new concrete command implementation or platform dependency is
+required; each caller supplies its command.
 
 ## Clickable stack row sizing
 

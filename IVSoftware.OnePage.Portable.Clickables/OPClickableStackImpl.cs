@@ -37,6 +37,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public OPClickableStackImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
+            DescendantClickableEvent += OnDescendantClickableEvent;
             if (
                 this.GetDerivedIMappable()
                 is { IsInterface: true } type

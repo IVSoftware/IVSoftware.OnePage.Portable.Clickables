@@ -3,6 +3,7 @@ using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
+using System.Windows.Input;
 using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable.Clickables
@@ -94,6 +95,17 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// config contains ALL values of T and ONLY values of T.
         /// </summary>
         Type? StackConfig { get; }
+
+        /// <summary>
+        /// Handles descendant input through a command owned and executed by the portable stack.
+        /// </summary>
+        /// <remarks>
+        /// Null disables command execution. Each event passes one ClickableCommandContext
+        /// to CanExecute and Execute, retaining the sender and original event arguments.
+        /// The command chooses which event types to handle. Handled or Result on the
+        /// original arguments can stop traversal before ancestor sinks are reached.
+        /// </remarks>
+        ICommand? ItemClickedCommand { get; set; }
 
         /// <summary>
         /// Overrides each visible row's height with a viewport fraction; null leaves styling in control.
