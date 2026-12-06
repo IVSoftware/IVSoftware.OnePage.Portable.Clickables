@@ -119,6 +119,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 XOP.Add(button.XOP);
             }
             _stackConfig = type;
+            ApplyButtonOrientation();
             OnPropertyChanged(nameof(StackConfig));
             OnPropertyChanged(nameof(Buttons));
             OnPropertyChanged(nameof(RowCount));
@@ -165,6 +166,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 if (!Equals(_orientation, value))
                 {
                     _orientation = value;
+                    ApplyButtonOrientation();
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(RowCount));
                     OnPropertyChanged(nameof(StackHeight));
@@ -172,6 +174,17 @@ namespace IVSoftware.OnePage.Portable.Clickables
             }
         }
         ClickableStackOrientation _orientation = ClickableStackOrientation.Horizontal;
+
+        /// <summary>
+        /// Derives each active button's compact presentation from its owning stack.
+        /// </summary>
+        private void ApplyButtonOrientation()
+        {
+            foreach (var button in Buttons)
+            {
+                button.WidthTracksHeight = Orientation == ClickableStackOrientation.Horizontal;
+            }
+        }
 
 
         /// <summary>
