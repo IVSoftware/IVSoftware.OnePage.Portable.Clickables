@@ -43,5 +43,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
         [OnePagePreset(typeof(ApplyCancel))]
         ApplyCancel,
+
+        [OnePagePreset(typeof(ApplyCancelLink))]
+        ApplyCancelLink,
     }
 }

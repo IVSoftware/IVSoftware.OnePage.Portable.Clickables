@@ -1,18 +1,10 @@
+using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Mappable.Attributes;
-using System.Reflection;
-using IVSoftware.OnePage.Portable.Clickables.Enums;
-using IVSoftware.OnePage.Portable.Clickables;
 using IVSoftware.OnePage.Portable.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
-using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using IVSoftware.Portable.Common.Exceptions;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Text;
-using System.Runtime.CompilerServices;
-using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.Portable.Xml.Linq.XBoundObject;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {

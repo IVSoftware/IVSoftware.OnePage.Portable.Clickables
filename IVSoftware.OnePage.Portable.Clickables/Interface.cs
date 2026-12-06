@@ -116,7 +116,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// AutoRowHeight applies independently to each row; additional rows increase
         /// total stack height without dividing the requested height among them.
         /// </remarks>
-        public ClickableStackOrientation Orientation { get; set; }
+        ClickableStackOrientation Orientation { get; set; }
 
         /// <summary>
         /// Overrides each visible row's height with a viewport fraction; null leaves styling in control.
