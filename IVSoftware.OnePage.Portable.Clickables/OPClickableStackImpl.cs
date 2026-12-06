@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
 using System.Runtime.CompilerServices;
+using IVSoftware.OnePage.Portable.Clickables.Events;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -68,6 +69,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// Signals completed configuration after the portable model and platform composition are updated.
         /// </summary>
         public event EventHandler? ConfigurationChanged;
+        public event EventHandler<ClickableEventArgs>? DescendantClickableEvent;
 
         public void Configure<T>() where T : struct, Enum => Configure(typeof(T));
 
@@ -129,5 +131,36 @@ namespace IVSoftware.OnePage.Portable.Clickables
             OnPropertyChanged(nameof(RowCount));
             OnPropertyChanged(nameof(StackHeight));
         }
+
+        public void SinkClickableEvent(object sender, ClickableEventArgs e)
+        {
+            DescendantClickableEvent?.Invoke(sender, e);
+        }
+
+        /// <summary>
+        /// Overrides row sizing with a positive viewport fraction; null preserves styled sizing.
+        /// </summary>
+        /// <remarks>
+        /// For example, 0.07 requests seven percent, clamped to a 48–72 DIP row.
+        /// Nonfinite and nonpositive requests leave the previous setting intact.
+        /// </remarks>
+        public double? AutoRowHeight
+        {
+            get => _autoRowHeight;
+            set
+            {
+                if (value is double fraction &&
+                    (double.IsNaN(fraction) || double.IsInfinity(fraction) || fraction <= 0))
+                {
+                    return;
+                }
+                if (!Equals(_autoRowHeight, value))
+                {
+                    _autoRowHeight = value;
+                    OnMetricsChanged();
+                }
+            }
+        }
+        double? _autoRowHeight;
     }
 }

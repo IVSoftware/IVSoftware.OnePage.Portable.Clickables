@@ -14,19 +14,17 @@ namespace IVSoftware.OnePage.Portable.Clickables.Enums
     /// <summary>
     /// No clickables, but IsVisible and blank. Valid only for horizontal stacks.
     /// </summary>
-    // [OnePageAutoHeight(false), OnePageConstraint(Usage.HorizontalStackOrientation)]
+    [OnePageConstraint(Usage.HorizontalStackOrientation)]
     public enum Blank
     {
         [OnePageIgnore]
         _1,
     }
 
-#if false
-
     /// <summary>
     /// No clickables, but IsVisible and blank. Sized for one vertical modal button.
     /// </summary>
-    [OnePageAutoHeight(false), OnePageConstraint(Usage.VerticalStackOrientation)]
+    [OnePageConstraint(Usage.VerticalStackOrientation)]
     public enum Blank1x
     {
         [OnePageIgnore]
@@ -36,7 +34,7 @@ namespace IVSoftware.OnePage.Portable.Clickables.Enums
     /// <summary>
     /// No clickables, but IsVisible and blank. Sized for two vertical modal buttons.
     /// </summary>
-    [OnePageAutoHeight(false), OnePageConstraint(Usage.VerticalStackOrientation)]
+    [OnePageConstraint(Usage.VerticalStackOrientation)]
     public enum Blank2x
     {
         [OnePageIgnore]
@@ -49,7 +47,7 @@ namespace IVSoftware.OnePage.Portable.Clickables.Enums
     /// <summary>
     /// No clickables, but IsVisible and blank. Sized for three vertical modal buttons.
     /// </summary>
-    [OnePageAutoHeight(false), OnePageConstraint(Usage.VerticalStackOrientation)]
+    [OnePageConstraint(Usage.VerticalStackOrientation)]
     public enum Blank3x
     {
         [OnePageIgnore]
@@ -61,5 +59,4 @@ namespace IVSoftware.OnePage.Portable.Clickables.Enums
         [OnePageIgnore]
         _3,
     }
-#endif
 }

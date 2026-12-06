@@ -87,11 +87,17 @@ namespace IVSoftware.OnePage.Portable.Clickables
     public interface IOnePageClickableStack
         : IOnePageMappable
         , IOnePageConfigurable
+        , IOnePageClickableSink
     {
         /// <summary>
         /// Has a value when the respective Row or Column 
         /// config contains ALL values of T and ONLY values of T.
         /// </summary>
         Type? StackConfig { get; }
+
+        /// <summary>
+        /// Overrides row sizing with a viewport fraction, or leaves styling in control when null.
+        /// </summary>
+        double? AutoRowHeight { get; set; }
     }
 }
