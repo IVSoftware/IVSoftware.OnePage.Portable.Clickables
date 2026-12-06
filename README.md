@@ -71,12 +71,17 @@ setting; `ButtonHeight` has been retired.
 The nullable value is a viewport fraction: `0.07` requests seven percent of the
 owning viewport height, clamped to 48–72 DIPs per complete row including vertical
 spacing. Row count affects total stack height without changing the height of an
-individual row. The current stack reserves zero or one horizontal row.
+individual row. Horizontal stacks reserve one row for active buttons; vertical
+stacks give each active configuration member its own row in one column.
+Changing Orientation updates row count and total height.
 
 `null` disables the override. Computed row and button dimensions are also null
 while auto sizing is off or no valid viewport is available, leaving measurement
 and sizing to the native presentation's current styles. An empty stack collapses;
-Blank reserves a styled row or the computed viewport-sized row.
+Blank reserves a styled row or the computed viewport-sized row. Vertical modal
+presets Blank1x, Blank2x and Blank3x reserve one, two and three rows without
+creating clickable sources. ApplyCancel redirects to members declaring the existing
+Checked and Unchecked glyphs for Apply and Cancel through OnePageGlyph attributes.
 
 This per-row contract has no direct native XAML equivalent. A platform control's
 `HeightRequest` describes its entire height. The MAUI adapter exposes the custom

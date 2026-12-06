@@ -82,12 +82,32 @@ namespace IVSoftware.OnePage.Portable.Clickables
         double _viewportHeight;
 
         /// <summary>
-        /// Reserves one horizontal row for Blank or active buttons; Empty and null collapse.
+        /// Counts visible rows from orientation and configuration, including reserved blank rows.
         /// </summary>
-        public int RowCount => StackConfig == typeof(Blank) || Buttons.Count > 0 ? 1 : 0;
+        public int RowCount
+        {
+            get
+            {
+                if (StackConfig == typeof(Blank))
+                {
+                    return 1;
+                }
+                if (Orientation == ClickableStackOrientation.Vertical)
+                {
+                    if (StackConfig == typeof(Blank1x) ||
+                        StackConfig == typeof(Blank2x) ||
+                        StackConfig == typeof(Blank3x))
+                    {
+                        return Enum.GetValues(StackConfig).Length;
+                    }
+                    return Buttons.Count;
+                }
+                return Buttons.Count > 0 ? 1 : 0;
+            }
+        }
 
         /// <summary>
-        /// Collapses empty stacks and otherwise requests the viewport-sized row when enabled.
+        /// Collapses empty stacks and otherwise totals the viewport-sized rows when enabled.
         /// </summary>
         public double? StackHeight => RowCount == 0 ? 0 : RowCount * RowHeight;
 

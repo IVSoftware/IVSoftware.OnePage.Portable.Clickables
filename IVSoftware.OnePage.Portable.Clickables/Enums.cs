@@ -1,4 +1,4 @@
-﻿using IVSoftware.OnePage.Portable.Clickables.Enums;
+using IVSoftware.OnePage.Portable.Clickables.Enums;
 using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using System;
 using System.Collections.Generic;
@@ -6,6 +6,15 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
+    /// <summary>
+    /// Describes the portable layout direction of a clickable stack.
+    /// </summary>
+    public enum ClickableStackOrientation
+    {
+        Horizontal = 0,
+        Vertical = 1,
+    }
+
     public enum CommandBarStackDesignTimeStyle
     {
         [OnePagePreset(typeof(Empty))]

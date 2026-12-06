@@ -165,6 +165,23 @@ namespace IVSoftware.OnePage.Portable.Clickables
             }
         }
 
+        public ClickableStackOrientation Orientation
+        {
+            get => _orientation;
+            set
+            {
+                if (!Equals(_orientation, value))
+                {
+                    _orientation = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(RowCount));
+                    OnPropertyChanged(nameof(StackHeight));
+                }
+            }
+        }
+        ClickableStackOrientation _orientation = ClickableStackOrientation.Horizontal;
+
+
         /// <summary>
         /// Overrides each visible row's height with a viewport fraction; null preserves native styling.
         /// </summary>

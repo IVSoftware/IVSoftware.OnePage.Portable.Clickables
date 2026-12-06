@@ -8,7 +8,10 @@ namespace IVSoftware.OnePage.Portable.Clickables
 {
     public enum ApplyCancel
     {
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
         Apply,
+
+        [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Unchecked)]
         Cancel,
     }
 

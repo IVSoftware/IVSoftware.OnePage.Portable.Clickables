@@ -108,6 +108,17 @@ namespace IVSoftware.OnePage.Portable.Clickables
         ICommand? ItemClickedCommand { get; set; }
 
         /// <summary>
+        /// Specifies whether clickables occupy one horizontal row or one vertical column.
+        /// </summary>
+        /// <remarks>
+        /// The portable stack owns orientation; the platform peer projects that layout.
+        /// Horizontal is the default. Vertical gives each clickable its own row.
+        /// AutoRowHeight applies independently to each row; additional rows increase
+        /// total stack height without dividing the requested height among them.
+        /// </remarks>
+        public ClickableStackOrientation Orientation { get; set; }
+
+        /// <summary>
         /// Overrides each visible row's height with a viewport fraction; null leaves styling in control.
         /// </summary>
         /// <remarks>
