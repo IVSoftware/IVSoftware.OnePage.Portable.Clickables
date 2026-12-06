@@ -1,4 +1,5 @@
-﻿using IVSoftware.OnePage.Portable.Demo.ClickableStack;
+﻿using IVSoftware.Portable.Xml.Linq;
+using IVSoftware.OnePage.Portable.Demo.ClickableStack;
 using IVSoftware.OnePage.Portable.Mappable.Attributes;
 using System;
 using System.Collections.Generic;
@@ -7,7 +8,7 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
-    //[DualKeyLookupIgnore(false)]
+    [DualKeyLookupIgnore]
     public enum ApplyCancel
     {
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Checked)]
@@ -17,7 +18,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         Cancel,
     }
 
-    //[DualKeyLookupIgnore(false)]
+    [DualKeyLookupIgnore]
     [OnePageButtonStyle(OnePageButtonStyle.Link)]
     public enum ApplyCancelLink
     {
@@ -28,14 +29,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
         Cancel,
     }
 
-    //[DualKeyLookupIgnore(false)]
+    [DualKeyLookupIgnore]
     public enum SaveClose
     {
         Save,
         Close,
     }
 
-    //[DualKeyLookupIgnore(false)]
+    [DualKeyLookupIgnore]
     public enum AddEditDeleteMore
     {
         [OnePageGlyph<StdOnePageIcons>(StdOnePageIcons.Add)]
