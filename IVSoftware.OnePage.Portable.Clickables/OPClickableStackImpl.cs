@@ -139,6 +139,33 @@ namespace IVSoftware.OnePage.Portable.Clickables
         }
 
         /// <summary>
+        /// Resolves a declared preset before applying its enum configuration.
+        /// </summary>
+        /// <remarks>
+        /// Rejects missing preset metadata or a non-enum target before changing the stack.
+        /// Valid presets use the existing type-based configuration and authority path.
+        /// </remarks>
+        public void Configure(Enum preset)
+        {
+            if (preset is null)
+            {
+                this.ThrowHard<ArgumentNullException>(nameof(preset));
+            }
+            else if (preset.GetOnePageAttribute<OnePagePresetAttribute>() is not { } attribute)
+            {
+                this.ThrowHard<ArgumentException>($"Stack preset '{preset}' must declare OnePagePresetAttribute.");
+            }
+            else if (attribute.Value is not { IsEnum: true } type)
+            {
+                this.ThrowHard<ArgumentException>($"Stack preset '{preset}' must reference an enum configuration type.");
+            }
+            else
+            {
+                Configure(type);
+            }
+        }
+
+        /// <summary>
         /// Overrides each visible row's height with a viewport fraction; null preserves native styling.
         /// </summary>
         /// <remarks>
