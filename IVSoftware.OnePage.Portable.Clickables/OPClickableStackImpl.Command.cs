@@ -1,4 +1,5 @@
 using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.Portable.Common.Exceptions;
 using System.Windows.Input;
 
 namespace IVSoftware.OnePage.Portable.Clickables
@@ -29,11 +30,18 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
         private void OnDescendantClickableEvent(object? sender, ClickableEventArgs e)
         {
-            var command = ItemClickedCommand;
-            var context = new ClickableCommandContext(sender, e);
-            if (command?.CanExecute(context) == true)
+            if (sender is IOnePageClickable opc)
             {
-                command.Execute(context);
+                var command = ItemClickedCommand;
+                var context = new ItemClickedCommandContext(opc, e);
+                if (command?.CanExecute(context) == true)
+                {
+                    command.Execute(context);
+                }
+            }
+            else
+            {
+                this.ThrowHard<InvalidCastException>($"Expecting {nameof(IOnePageClickable)}");
             }
         }
     }
