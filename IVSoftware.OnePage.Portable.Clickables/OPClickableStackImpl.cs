@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Mappable.Attributes;
@@ -61,26 +62,28 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// <summary>
         /// Signals completed configuration after the portable model and platform composition are updated.
         /// </summary>
-        public event EventHandler? ConfigurationChanged;
+        public event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged = delegate { };
         public event EventHandler<ClickableEventArgs>? DescendantClickableEvent;
 
         public void Configure<T>() where T : struct, Enum => Configure(typeof(T));
 
-        public void Configure(Type type)
+        public void Configure(Type type) => Configure(type, new ConfigurationChangedEventArgs(type));
+
+        private void Configure(Type type, ConfigurationChangedEventArgs args)
         {
             var auth = PCIAuthorities[nameof(Configure)];
             using (auth.RequestAuthority(
                 Provenance.Portable,
                 properties: new()
                 {
-                    { nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), () => ConfigurationChanged?.Invoke(this, EventArgs.Empty) }
+                    { nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), () => ConfigurationChanged?.Invoke(this, args) }
                 }))
             {
                 ConfigurePortable(type);
                 if (auth.Authority == Provenance.Portable)
                 {
                     PlatformContext?.Configure(type);
-                    ConfigurationChanged?.Invoke(this, EventArgs.Empty);
+                    ConfigurationChanged?.Invoke(this, args);
                 }
             }
         }
@@ -154,7 +157,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
             }
             else
             {
-                Configure(type);
+                Configure(type, new ConfigurationChangedEventArgs(preset));
             }
         }
 
