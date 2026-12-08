@@ -199,7 +199,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// </remarks>
         public double? AutoRowHeight
         {
-            get => _autoRowHeight;
+            get => _autoHeight;
             set
             {
                 if (value is double fraction &&
@@ -207,13 +207,13 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 {
                     return;
                 }
-                if (!Equals(_autoRowHeight, value))
+                if (!Equals(_autoHeight, value))
                 {
-                    _autoRowHeight = value;
+                    _autoHeight = value;
                     OnMetricsChanged();
                 }
             }
         }
-        double? _autoRowHeight;
+        double? _autoHeight;
     }
 }
