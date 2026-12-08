@@ -28,10 +28,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public OPClickableImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
-            if (
-                this.GetDerivedIMappable() 
-                is { IsInterface: true } type
-                && type == typeof(IOnePageClickable))
+            if (DerivedOnePageInterface == typeof(IOnePageClickable))
             {
                 XOP.SetBoundAttributeValue(this, StdOnePageXAttributeName.opclickable);
             }

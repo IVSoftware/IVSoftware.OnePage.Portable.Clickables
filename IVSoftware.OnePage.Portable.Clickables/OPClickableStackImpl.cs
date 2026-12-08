@@ -31,10 +31,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
             : base(platformContext)
         {
             DescendantClickableEvent += OnDescendantClickableEvent;
-            if (
-                this.GetDerivedIMappable()
-                is { IsInterface: true } type
-                && type == typeof(IOnePageClickableStack))
+            if (DerivedOnePageInterface == typeof(IOnePageClickableStack))
             {
                 XOP.SetBoundAttributeValue(this, StdOnePageXAttributeName.opcstk);
             }
@@ -129,7 +126,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
             OnPropertyChanged(nameof(StackHeight));
         }
 
-        public void SinkClickableEvent(object sender, ClickableEventArgs e)
+        public void SinkClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
             DescendantClickableEvent?.Invoke(sender, e);
         }

@@ -25,10 +25,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public OPButtonImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
-            if (
-                this.GetDerivedIMappable()
-                is { IsInterface: true } type
-                && type == typeof(IOnePageButton))
+            if (DerivedOnePageInterface == typeof(IOnePageButton))
             {
                 XOP.SetBoundAttributeValue(this, StdOnePageXAttributeName.opbutton);
             }

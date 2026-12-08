@@ -7,6 +7,23 @@ namespace IVSoftware.OnePage.Portable.Clickables
 {
     partial class OPButtonImpl
     {
+        /// <summary>
+        /// Retains button visibility through the existing portable notification stream.
+        /// </summary>
+        public bool IsVisible
+        {
+            get => _isVisible;
+            set
+            {
+                if (!Equals(_isVisible, value))
+                {
+                    _isVisible = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        bool _isVisible = true;
+
         public Enum? Glyph
         {
             get => _glyph;

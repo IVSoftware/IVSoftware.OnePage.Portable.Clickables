@@ -5,6 +5,7 @@ using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using System.Windows.Input;
 using System.Xml.Linq;
+using IVSoftware.OnePage.Portable.Views;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -28,7 +29,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// captures the original position and buttons before pan recognition.
         /// Otherwise PanStarted supplies Origin and OriginMouseButtons.
         /// </remarks>
-        void PerformClickableEvent(object? sender, ClickableEventArgs e);
+        void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e);
 
         bool IsLongPress { get; }
 
@@ -42,6 +43,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// </summary>
     public interface IOnePageButton
         : IOnePageMappable
+        , IOnePageView
         , IOnePageClickable
     {
         Enum? Glyph { get; set; }
