@@ -72,7 +72,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// with "CRITICAL FAULT: Unexpected Reentry" instead of notifying again.
         /// Preserve the if/else decision tree; avoid early returns unless strictly necessary.
         /// </remarks>
-        void SinkClickableEvent(object sender, ClickableEventArgs e);
+        void SinkClickableEvent(IOnePageClickable sender, ClickableEventArgs e);
 
         /// <summary>
         /// Relays descendant input once per event, with this sink as sender and the same args.

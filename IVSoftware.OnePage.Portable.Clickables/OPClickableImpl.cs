@@ -19,7 +19,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public event EventHandler<ClickableEventArgs>? LongPressed;
         public event EventHandler? Released;
 
-        public void PerformClickableEvent(object? sender, ClickableEventArgs e)
+        public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
             if (IsOnePageClickableSource)
             {
@@ -171,7 +171,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                     WDTLongPressed.RanToCompletion += async (sender, _) =>
                     {
                         PerformClickableEvent(
-                            sender,
+                            this,
                             new ClickableEventArgs(ClickableEventType.LongPressed));
                     };
                 }
