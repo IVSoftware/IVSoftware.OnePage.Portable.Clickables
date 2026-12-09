@@ -47,4 +47,12 @@ namespace IVSoftware.OnePage.Portable.Clickables
         [OnePagePreset(typeof(ApplyCancelLink))]
         ApplyCancelLink,
     }
+
+    /// <summary>
+    /// Indicates that the character should be rendered literally
+    /// </summary>
+    /// <remarks>
+    /// This sentinel is intentionally empty.
+    /// </remarks>
+    public enum GlyphLiteral { }
 }
