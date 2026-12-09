@@ -6,9 +6,15 @@ using System.Text;
 
 namespace IVSoftware.OnePage.Portable.Clickables.Attributes
 {
-    [AttributeUsage(AttributeTargets.Class)]
+    /// <summary>
+    /// Declares the presentation edge for an enum-configured menu drawer.
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Enum)]
     public class OnePageMenuDrawerEdgeAttribute(MenuDrawerEdge edge) : OnePageAttribute
     {
-        MenuDrawerEdge Edge => edge;
+        /// <summary>
+        /// Exposes the declared menu drawer edge.
+        /// </summary>
+        public MenuDrawerEdge Edge => edge;
     }
 }
