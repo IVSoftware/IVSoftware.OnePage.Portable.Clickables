@@ -4,6 +4,8 @@ using IVSoftware.OnePage.Portable.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
+using IVSoftware.Portable.Xml.Linq;
+using IVSoftware.OnePage.Portable.Mappable.Attributes;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -25,10 +27,6 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public OPButtonImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
-            if (DerivedOnePageInterface == typeof(IOnePageButton))
-            {
-                XOP.SetBoundAttributeValue(this, StdOnePageXAttributeName.opbutton);
-            }
         }
 
         /// <summary>
@@ -50,5 +48,20 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 base.OnPropertyChanged(sender, e);
             }
         }
+
+        public override XBoundAttribute XBA
+        {
+            get
+            {
+                if (_xba is null)
+                {
+                    _xba = new XBoundAttribute(
+                        name: nameof(StdOnePageXAttributeName.opbutton),
+                        tag: this);
+                }
+                return _xba;
+            }
+        }
+        XBoundAttribute? _xba = null;
     }
 }
