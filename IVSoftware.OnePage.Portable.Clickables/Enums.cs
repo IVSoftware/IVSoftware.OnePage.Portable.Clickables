@@ -17,34 +17,34 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
     public enum CommandBarStackDesignTimeStyle
     {
-        [OnePagePreset(typeof(Empty))]
+        [OnePagePreset<Empty>()]
         Hidden,
 
-        [OnePagePreset(typeof(Blank))]
+        [OnePagePreset<Blank>()]
         Blank,
 
-        [OnePagePreset(typeof(AddEditDeleteMore))]
+        [OnePagePreset<AddEditDeleteMore>()]
         AddEditDeleteMore,
     }
 
     public enum ModalStackDesignTimeStyle
     {
-        [OnePagePreset(typeof(Empty))]
+        [OnePagePreset<Empty>()]
         Hidden,
 
-        [OnePagePreset(typeof(Blank1x))]
+        [OnePagePreset<Blank>()]
         Blank1x,
 
-        [OnePagePreset(typeof(Blank2x))]
+        [OnePagePreset<Blank2x>()]
         Blank2x,
 
-        [OnePagePreset(typeof(Blank3x))]
+        [OnePagePreset<Blank3x>()]
         Blank3x,
 
-        [OnePagePreset(typeof(ApplyCancel))]
+        [OnePagePreset<ApplyCancel>()]
         ApplyCancel,
 
-        [OnePagePreset(typeof(ApplyCancelLink))]
+        [OnePagePreset<ApplyCancelLink>()]
         ApplyCancelLink,
     }
 
