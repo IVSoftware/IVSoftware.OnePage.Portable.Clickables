@@ -5,7 +5,6 @@ using IVSoftware.OnePage.Portable.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using System.Windows.Input;
 using System.Xml.Linq;
-using IVSoftware.OnePage.Portable.Views;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -43,9 +42,13 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// </summary>
     public interface IOnePageButton
         : IOnePageMappable
-        , IOnePageView
         , IOnePageClickable
     {
+        /// <summary>
+        /// Allows composition owners to hide the retained button.
+        /// </summary>
+        bool IsVisible { get; set; }
+
         Enum? Glyph { get; set; }
 
         bool WidthTracksHeight { get; set; }

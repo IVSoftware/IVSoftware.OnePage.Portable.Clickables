@@ -41,7 +41,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable.csproj" />
-    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Views\IVSoftware.OnePage.Portable.Views\IVSoftware.OnePage.Portable.Views.csproj" />
   </ItemGroup>
   <ItemGroup>
 	  <PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
