@@ -1,4 +1,5 @@
-using IVSoftware.OnePage.Portable.Clickables.Enums;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
 using System.Runtime.CompilerServices;
 
 namespace IVSoftware.OnePage.Portable.Clickables

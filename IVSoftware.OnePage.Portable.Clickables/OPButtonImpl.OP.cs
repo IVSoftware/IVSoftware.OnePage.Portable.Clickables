@@ -1,15 +1,17 @@
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.OnePage.Portable.Clickables;
-using IVSoftware.OnePage.Portable.Mappable.Enums;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Xml.Linq.XBoundObject;
 using System.ComponentModel;
 using IVSoftware.Portable.Xml.Linq;
-using IVSoftware.OnePage.Portable.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
-    public enum OPButtonId { Create, }
 
     /// <summary>
     /// Owns this component's portable behavior through the shared mappable base.

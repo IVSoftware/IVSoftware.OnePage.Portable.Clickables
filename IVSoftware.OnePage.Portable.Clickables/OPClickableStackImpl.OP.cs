@@ -1,7 +1,9 @@
-using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
-using IVSoftware.OnePage.Portable.Mappable.Attributes;
-using IVSoftware.OnePage.Portable.Mappable.Enums;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
 using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Mappable.PCI;
 using IVSoftware.Portable.Common.Exceptions;
@@ -10,7 +12,6 @@ using IVSoftware.Portable.Xml.Linq.XBoundObject;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
-    public enum OPClickableStackId { Create, }
 
 
     /// <summary>

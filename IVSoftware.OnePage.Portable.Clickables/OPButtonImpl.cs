@@ -1,3 +1,4 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.Portable;
 using System;
 using System.Collections.Generic;

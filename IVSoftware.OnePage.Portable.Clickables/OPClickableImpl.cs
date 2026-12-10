@@ -1,5 +1,8 @@
+using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable.Events;
-using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable;
 using IVSoftware.Portable.Common.Exceptions;
@@ -14,6 +17,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// </summary>
     public partial class OPClickableImpl : OPMappableImpl, IOnePageClickable
     {
+        IOnePagePCIAuthorityDictionary IOnePageClickable.PCIAuthorities => PCIAuthorities;
+
         public event EventHandler? Clicked;
         public event EventHandler? Pressed;
         public event EventHandler<ClickableEventArgs>? LongPressed;

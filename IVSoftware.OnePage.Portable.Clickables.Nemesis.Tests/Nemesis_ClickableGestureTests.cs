@@ -1,6 +1,8 @@
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using System.Diagnostics;
 using IVSoftware.OnePage.Portable.Mappable.Events;
-using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 
 namespace IVSoftware.OnePage.Portable.Clickables.Nemesis.Tests;
 

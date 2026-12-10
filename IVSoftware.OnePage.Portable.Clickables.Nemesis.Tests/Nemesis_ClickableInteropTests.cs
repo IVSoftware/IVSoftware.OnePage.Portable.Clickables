@@ -1,8 +1,12 @@
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Mappable;
 using System.ComponentModel;
 using System.Xml.Linq;
 using IVSoftware.OnePage.Portable.Mappable.Events;
-using IVSoftware.OnePage.Portable.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.Portable.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable.Clickables.Nemesis.Tests;
@@ -134,7 +138,7 @@ public sealed class Nemesis_ClickableInteropTests
             get => PortableContext.PXOP;
             set => PortableContext.PXOP = value;
         }
-        public DualKeyLookup? DKL => PortableContext.DKL;
+        public IOnePageDualKeyLookup? DKL => PortableContext.DKL;
         IOnePagePortableContext IOnePageMappable.PortableContext => PortableContext;
 
         IOnePagePortableContext IOnePagePlatformContext.PortableContext
