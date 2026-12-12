@@ -32,7 +32,6 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public OPClickableStackImpl(IOnePagePlatformContext? platformContext)
             : base(platformContext)
         {
-            DescendantClickableEvent += OnDescendantClickableEvent;
         }
 
         /// <summary>

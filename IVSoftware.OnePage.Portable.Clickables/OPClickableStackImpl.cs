@@ -33,7 +33,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// Signals completed configuration after the portable model and platform composition are updated.
         /// </summary>
         public event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged = delegate { };
-        public event EventHandler<ClickableEventArgs>? DescendantClickableEvent;
+        public event ClickableEventHandler? DescendantClickableEvent;
+
+        private OPClickableSinkImpl ClickableSink => _clickableSink ??= new(this, (sender, e) =>
+        {
+            OnDescendantClickableEvent(sender, e);
+            DescendantClickableEvent?.Invoke(sender, e);
+        });
+        private OPClickableSinkImpl? _clickableSink;
 
         public void Configure<T>() where T : struct, Enum => Configure(typeof(T));
 
@@ -101,7 +108,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
         public void SinkClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
-            DescendantClickableEvent?.Invoke(sender, e);
+            ClickableSink.SinkClickableEvent(sender, e);
         }
 
         /// <summary>

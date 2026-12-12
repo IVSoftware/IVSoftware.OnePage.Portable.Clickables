@@ -12,8 +12,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// Retains the command executed for descendant input independently of platform presentation.
         /// </summary>
         /// <remarks>
-        /// Null disables command execution. The portable stack subscribes once to its
-        /// descendant event during construction and owns CanExecute and Execute.
+        /// Null disables command execution. The shared sink invokes the portable stack's
+        /// handler before descendant subscribers. The stack owns CanExecute and Execute.
         /// Commands receive the original event arguments and choose whether to handle them.
         /// </remarks>
         public ICommand? ItemClickedCommand
