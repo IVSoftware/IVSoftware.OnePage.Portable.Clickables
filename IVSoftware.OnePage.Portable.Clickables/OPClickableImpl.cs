@@ -183,7 +183,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                     {
                         PerformClickableEvent(
                             this,
-                            new ClickableEventArgs(ClickableEventType.LongPressed));
+                            new ClickableEventArgs(this, ClickableEventType.LongPressed));
                     };
                 }
                 return _wdtLongPress;
