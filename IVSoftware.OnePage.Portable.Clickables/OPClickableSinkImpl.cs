@@ -1,5 +1,7 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.Portable.Common.Exceptions;
 
 namespace IVSoftware.OnePage.Portable.Clickables
@@ -29,7 +31,15 @@ namespace IVSoftware.OnePage.Portable.Clickables
         {
             if (e.Visited.Add(owner))
             {
-                DescendantClickableEvent?.Invoke(sender, e);
+                var enabled = sender.OnePageId.GetOnePageAttribute<OnePageWalkSinksAttribute>()?.Enabled;
+                if (enabled is not false || e.Visited.Count == 1)
+                {
+                    DescendantClickableEvent?.Invoke(sender, e);
+                }
+                if (enabled is false)
+                {
+                    e.Handled = true;
+                }
             }
             else
             {
