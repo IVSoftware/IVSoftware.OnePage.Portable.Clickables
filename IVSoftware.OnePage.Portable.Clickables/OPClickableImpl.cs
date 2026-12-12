@@ -1,4 +1,5 @@
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Mappable.Events;
@@ -26,7 +27,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
         public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
-            if (IsOnePageClickableSource)
+            if (IsOnePageClickableSource &&
+                (OnePageId.GetOnePageAttribute<OnePageWalkSinksAttribute>() ??
+                 OnePageId.GetType().GetOnePageAttribute<OnePageWalkSinksAttribute>())?.Enabled != false)
             {
                 WalkSinks(e);
             }
@@ -98,6 +101,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
             }
         }
 
+        /// <summary>
+        /// Permits ancestor walking at runtime; a member's declarative opt-out still takes precedence.
+        /// </summary>
         public bool IsOnePageClickableSource
         {
             get => _isOnePageClickableSource;
@@ -110,7 +116,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 }
             }
         }
-        bool _isOnePageClickableSource = false;
+        bool _isOnePageClickableSource = true;
 
 
         /// <summary>
