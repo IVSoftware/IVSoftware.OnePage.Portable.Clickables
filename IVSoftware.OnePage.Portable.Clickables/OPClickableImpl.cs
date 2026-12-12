@@ -25,8 +25,17 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public event EventHandler<ClickableEventArgs>? LongPressed;
         public event EventHandler? Released;
 
+        /// <summary>
+        /// Dispatches input while consuming clicks that follow a completed long press.
+        /// </summary>
         public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
+            if (e.EventType == ClickableEventType.Clicked && IsLongPress)
+            {
+                e.Handled = true;
+                return;
+            }
+
             if (IsOnePageClickableSource &&
                 (OnePageId.GetOnePageAttribute<OnePageWalkSinksAttribute>() ??
                  OnePageId.GetType().GetOnePageAttribute<OnePageWalkSinksAttribute>())?.Enabled != false)
@@ -123,7 +132,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// Reports whether the current press reached the long-press threshold.
         /// </summary>
         /// <remarks>
-        /// The value survives release so a following click can observe it.
+        /// The value survives release so a following click is suppressed.
         /// The next press resets it.
         /// </remarks>
         public bool IsLongPress
