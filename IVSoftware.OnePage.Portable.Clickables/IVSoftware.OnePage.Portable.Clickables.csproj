@@ -40,7 +40,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable/IVSoftware.OnePage.Portable.Mappable.csproj" />
+    <PackageReference Include="IVSoftware.OnePage.Portable.Mappable" Version="1.0.0-beta.3" />
   </ItemGroup>
   <ItemGroup>
 	  <PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
