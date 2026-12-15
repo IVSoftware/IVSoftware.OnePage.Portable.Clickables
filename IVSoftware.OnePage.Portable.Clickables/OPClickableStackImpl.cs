@@ -1,4 +1,4 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
@@ -56,10 +56,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
                     { nameof(StdProvenanceDictionaryValue.RaiseConfigurationChanged), () => ConfigurationChanged?.Invoke(this, args) }
                 }))
             {
+                TraceZeroButtons("BeforePortable", null);
                 ConfigurePortable(type);
+                TraceZeroButtons("AfterPortable", null);
                 if (auth.Authority == Provenance.Portable)
                 {
+                    TraceZeroButtons("BeforePlatform", null);
                     PlatformContext?.Configure(type);
+                    TraceZeroButtons("AfterPlatform", null);
                     ConfigurationChanged?.Invoke(this, args);
                 }
             }
@@ -89,6 +93,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 : new OPButtonImpl { OnePageId = member, IsOnePageClickableSource = true })
                 .ToArray();
 
+            TraceZeroButtons("Members=" + members.Length + ";Constructed=" + buttons.Length, null);
             // Complete the XML composition before notifying either peer's subscribers.
             foreach (var button in previous.Values)
             {
@@ -96,7 +101,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
             }
             foreach (var button in buttons)
             {
+                TraceZeroButtons("BeforeAddButton", button);
                 XOP.Add(button.XOP);
+                TraceZeroButtons("AfterAddButton", button);
             }
             _stackConfig = type;
             ApplyButtonOrientation();
