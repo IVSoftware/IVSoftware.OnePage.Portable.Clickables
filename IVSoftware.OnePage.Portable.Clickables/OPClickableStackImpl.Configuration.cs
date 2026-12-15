@@ -6,13 +6,12 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// Owns portable configurable property state for OPClickableStackImpl.
     /// </summary>
     /// <remarks>
-    /// Expanded from the canonical bvp snippet; stores state and raises property changes.
-    /// Existing Configure methods retain their current behavior.
+    /// Property assignments invoke the existing Configure overloads before publishing state changes.
     /// </remarks>
     public partial class OPClickableStackImpl
     {
         /// <summary>
-        /// Retains the portable configuration selection.
+        /// Applies and retains the portable enum-type configuration selection.
         /// </summary>
         public Type? Configuration
         {
@@ -22,6 +21,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 if(!Equals( _Configuration, value))
                 {
                     _Configuration = value;
+                    if (value is not null) Configure(value);
                     OnPropertyChanged();
                 }
             }
@@ -29,7 +29,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         Type? _Configuration = default;
 
         /// <summary>
-        /// Retains the portable preset selection.
+        /// Applies and retains the portable preset selection.
         /// </summary>
         public Enum? Preset
         {
@@ -39,6 +39,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 if(!Equals( _Preset, value))
                 {
                     _Preset = value;
+                    if (value is not null) Configure(value);
                     OnPropertyChanged();
                 }
             }
