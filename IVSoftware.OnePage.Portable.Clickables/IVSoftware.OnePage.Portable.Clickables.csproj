@@ -1,63 +1,97 @@
 <Project>
-  <Import Project="$(MSBuildThisFileDirectory)..\..\IVSoftware.OnePage.Maui.Mappable\OnePage.Source.props" Condition="'$(SolutionName)' == 'IVSoftware.OnePage.Maui.Mappable'" />
-  <PropertyGroup>
-    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
-    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
-  </PropertyGroup>
-  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-  <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>IVSoftware.OnePage.Portable.Clickables</RootNamespace>
-    <AssemblyName>IVSoftware.OnePage.Portable.Clickables</AssemblyName>
-    <Title>IVSoftware.OnePage.Portable.Clickables</Title>
-    <PackageId>IVSoftware.OnePage.Portable.Clickables</PackageId>
-    <Description>Portable clickable gestures and sink routing for OnePage.</Description>
-    <PackageTags>onepage;portable;netstandard;prisma;clickables</PackageTags>
-    <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</PackageProjectUrl>
-    <BaseVersion>1.0.0</BaseVersion>
-    <VersionPrefix>$(BaseVersion)</VersionPrefix>
-    <VersionSuffix>beta.0</VersionSuffix>
-    <AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
-    <FileVersion>$(AssemblyVersion)</FileVersion>
-    <IsPackable>true</IsPackable>
-    <GeneratePackageOnBuild Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'">true</GeneratePackageOnBuild>
-    <Authors>Thomas C. Gregor</Authors>
-    <Owners>IVSoftware LLC</Owners>
-    <Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>Initial 1.0.0-beta.0 package for the Prisma portable breakout. No stable API guarantee.</PackageReleaseNotes>
-    <DebugType>embedded</DebugType>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
-    <SignAssembly>true</SignAssembly>
-  </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="IVSoftware.OnePage.Portable.Mappable" Version="1.0.0-beta.3" Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
-    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
-  </ItemGroup>
-  <ItemGroup>
-	  <PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="../README.md" Pack="true" PackagePath="/" />
-    <None Remove="img/ivs-nuget-logo.8.png" />
-    <None Include="img/ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Attributes\" />
-  </ItemGroup>
-  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
-  <ItemGroup>
-    <PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-beta.5" Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
-    <ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
-  </ItemGroup>
+	<Import
+		Project="$(MSBuildThisFileDirectory)..\..\IVSoftware.OnePage.Maui.Mappable\OnePage.Source.props"
+		Condition="'$(SolutionName)' == 'IVSoftware.OnePage.Maui.Mappable'" />
+
+	<PropertyGroup>
+		<ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+		<ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+	</PropertyGroup>
+
+	<Import
+		Project="Sdk.props"
+		Sdk="Microsoft.NET.Sdk" />
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>IVSoftware.OnePage.Portable.Clickables</RootNamespace>
+		<AssemblyName>IVSoftware.OnePage.Portable.Clickables</AssemblyName>
+		<Title>IVSoftware.OnePage.Portable.Clickables</Title>
+		<PackageId>IVSoftware.OnePage.Portable.Clickables</PackageId>
+		<Description>Portable clickable gestures and sink routing for OnePage.</Description>
+		<PackageTags>onepage;portable;netstandard;prisma;clickables</PackageTags>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</PackageProjectUrl>
+		<BaseVersion>1.0.0</BaseVersion>
+		<VersionPrefix>$(BaseVersion)</VersionPrefix>
+		<VersionSuffix>beta.0</VersionSuffix>
+		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
+		<FileVersion>$(AssemblyVersion)</FileVersion>
+		<IsPackable>true</IsPackable>
+		<GeneratePackageOnBuild Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'">true</GeneratePackageOnBuild>
+		<Authors>Thomas C. Gregor</Authors>
+		<Owners>IVSoftware LLC</Owners>
+		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+		<PackageReleaseNotes>Initial 1.0.0-beta.0 package for the Prisma portable breakout. No stable API guarantee.</PackageReleaseNotes>
+		<DebugType>embedded</DebugType>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
+		<SignAssembly>true</SignAssembly>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-beta.3"
+			Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
+			Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference
+			Include="IVSoftware.GlyphProvider.Portable"
+			Version="1.2.0-rc" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None
+			Include="../README.md"
+			Pack="true"
+			PackagePath="/" />
+		<None Remove="img/ivs-nuget-logo.8.png" />
+		<None
+			Include="img/ivs-nuget-logo.8.png"
+			Pack="true"
+			PackagePath="/" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Attributes\" />
+	</ItemGroup>
+
+	<Import
+		Project="Sdk.targets"
+		Sdk="Microsoft.NET.Sdk" />
+
+	<ItemGroup>
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Interface"
+			Version="1.0.0-beta.5"
+			Condition="'$(OPDebugWithMappableSource)' != 'true' And '$(OPDebugWithInterfaceSource)' != 'true'" />
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj"
+			Condition="'$(OPDebugWithMappableSource)' == 'true' Or '$(OPDebugWithInterfaceSource)' == 'true'" />
+	</ItemGroup>
 </Project>
