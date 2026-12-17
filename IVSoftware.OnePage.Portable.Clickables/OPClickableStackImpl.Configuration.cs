@@ -1,4 +1,5 @@
 using System;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -8,7 +9,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
     /// <remarks>
     /// Property assignments invoke the existing Configure overloads before publishing state changes.
     /// </remarks>
-    public partial class OPClickableStackImpl
+    public partial class OPClickableStackImpl : IOnePageBindableConfiguration
     {
         /// <summary>
         /// Applies and retains the portable enum-type configuration selection.
