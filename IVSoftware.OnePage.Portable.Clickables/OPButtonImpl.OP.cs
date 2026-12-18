@@ -1,15 +1,9 @@
-using StdOnePageXAttributeName = IVSoftware.OnePage.Portable.Interface.Enums.StdOnePageXAttributeName;
 using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
-using IVSoftware.OnePage.Portable.Mappable;
-using IVSoftware.OnePage.Portable.Clickables;
-using IVSoftware.OnePage.Portable.Interface.Mappable.Enums;
-using IVSoftware.OnePage.Portable.Mappable.PCI;
-using IVSoftware.Portable.Xml.Linq.XBoundObject;
-using System.ComponentModel;
 using IVSoftware.Portable.Xml.Linq;
-using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using System.ComponentModel;
+using StdOnePageXAttributeName = IVSoftware.OnePage.Portable.Interface.Mappable.Enums.StdOnePageXAttributeName;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
