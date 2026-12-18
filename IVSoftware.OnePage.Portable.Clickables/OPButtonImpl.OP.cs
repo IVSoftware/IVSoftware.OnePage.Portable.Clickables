@@ -45,20 +45,5 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 base.OnPropertyChanged(sender, e);
             }
         }
-
-        public override XBoundAttribute XBA
-        {
-            get
-            {
-                if (_xba is null)
-                {
-                    _xba = new XBoundAttribute(
-                        name: nameof(StdOnePageXAttributeName.opbutton),
-                        tag: this);
-                }
-                return _xba;
-            }
-        }
-        XBoundAttribute? _xba = null;
     }
 }

@@ -35,20 +35,5 @@ namespace IVSoftware.OnePage.Portable.Clickables
         {
             get => (IOnePageClickableStack?)base.PlatformContext;
         }
-
-        public override XBoundAttribute XBA
-        {
-            get
-            {
-                if (_xba is null)
-                {
-                    _xba = new XBoundAttribute(
-                        name: nameof(StdOnePageXAttributeName.opstk),
-                        tag: this);
-                }
-                return _xba;
-            }
-        }
-        XBoundAttribute? _xba = null;
     }
 }
