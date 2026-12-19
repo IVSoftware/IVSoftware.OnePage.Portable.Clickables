@@ -1,6 +1,6 @@
 <Project>
 	<Import
-		Project="$(MSBuildThisFileDirectory)..\..\OnePage.Source.prop" />
+		Project="$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop" />
 
 	<PropertyGroup>
 		<ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
