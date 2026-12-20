@@ -1,5 +1,6 @@
 using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.Portable.Xml.Linq;
 using System.ComponentModel;
@@ -45,5 +46,39 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 base.OnPropertyChanged(sender, e);
             }
         }
+
+        /// <summary>
+        /// Retain the glyph fraction in range, or null to use the presentation default.
+        /// </summary>
+        [AgentSkill(
+            "Authoring AgentSkill annotations",
+            "Left-justify skill notes, as demonstrated here.",
+            "Use the first argument to name the skill.",
+            "Use subsequent arguments for individual teaching points.")]
+        [AgentSkill(
+            "Encapsulate property behavior",
+            "Keep logic used by one accessor inside that accessor, including factory getter setup.",
+            "Prefer local functions when encapsulated behavior warrants decomposition. See lfx snippet.",
+            "Normalize setter input before comparing, storing and notifying.")]
+        public double? GlyphAutoPadding
+        {
+            get => _glyphAutoPadding;
+            set
+            {
+                value = value switch
+                {
+                    double.NaN => null,
+                    < 0.5 => 0.5,
+                    > 1.0 => 1.0,
+                    _ => value,
+                };
+                if (!Equals(_glyphAutoPadding, value))
+                {
+                    _glyphAutoPadding = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        double? _glyphAutoPadding = default;
     }
 }
