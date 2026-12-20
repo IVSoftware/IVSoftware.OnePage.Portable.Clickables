@@ -58,7 +58,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         [AgentSkill(
             "Encapsulate property behavior",
             "Keep logic used by one accessor inside that accessor, including factory getter setup.",
-            "Prefer local functions when encapsulated behavior warrants decomposition. See lfx snippet.",
+            "When local functions are called for, wrap them in #region L o c a l F x and #endregion L o c a l F x.",
             "Normalize setter input before comparing, storing and notifying.")]
         public double? GlyphAutoPadding
         {
