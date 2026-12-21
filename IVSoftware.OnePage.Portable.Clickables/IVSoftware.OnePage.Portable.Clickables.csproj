@@ -1,7 +1,7 @@
-<Project>
+﻿<Project>
 	<Import
-		Project="$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop"
-		Condition="Exists('$(MSBuildThisFileDirectory)..\..\Commit.All.Repos\OnePage.Source.prop')" />
+		Project="$(MSBuildThisFileDirectory)..\..\Commit.All.Repos.Atlas\OnePage.Source.prop"
+		Condition="Exists('$(MSBuildThisFileDirectory)..\..\Commit.All.Repos.Atlas\OnePage.Source.prop')" />
 
 	<PropertyGroup>
 		<ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
