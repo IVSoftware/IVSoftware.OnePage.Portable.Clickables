@@ -6,12 +6,18 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Mappable", "..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj", "{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IVSoftware.OnePage.Portable.Clickables.Nemesis.Tests", "IVSoftware.OnePage.Portable.Clickables.Nemesis.Tests\IVSoftware.OnePage.Portable.Clickables.Nemesis.Tests.csproj", "{B199831D-0F5D-4792-9F96-AB72D4CBCF26}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B199831D-0F5D-4792-9F96-AB72D4CBCF26}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B199831D-0F5D-4792-9F96-AB72D4CBCF26}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B199831D-0F5D-4792-9F96-AB72D4CBCF26}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B199831D-0F5D-4792-9F96-AB72D4CBCF26}.Release|Any CPU.Build.0 = Release|Any CPU
 		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FC8150F3-923F-5BFC-AE87-6C418FFB4A46}.Release|Any CPU.ActiveCfg = Release|Any CPU
