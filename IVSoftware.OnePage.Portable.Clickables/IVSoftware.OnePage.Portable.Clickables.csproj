@@ -1,18 +1,4 @@
 <Project>
-  <!-- Discover the local checkpoint during evaluation, before choosing references. -->
-  <PropertyGroup>
-    <_OnePageRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..'))</_OnePageRoot>
-    <_OnePageFolders>$([System.IO.Directory]::GetDirectories('$(_OnePageRoot)', 'Commit.All.Repos.*'))</_OnePageFolders>
-    <_OnePageCandidates>;$(_OnePageFolders);</_OnePageCandidates>
-    <_OnePageCheckpoint>$(_OnePageCandidates.Replace(';$(_OnePageRoot)Commit.All.Repos.Common;', ';').Trim(';'))</_OnePageCheckpoint>
-  </PropertyGroup>
-  <Import
-    Project="$(_OnePageCheckpoint)\OnePage.Source.prop"
-    Condition="'$(_OnePageCheckpoint)' != '' And !$(_OnePageCheckpoint.Contains(';')) And Exists('$(_OnePageCheckpoint)\OnePage.Source.prop')" />
-  <Target Name="CheckOnePageCheckpoint" BeforeTargets="PrepareForBuild" Condition="$(_OnePageCheckpoint.Contains(';'))">
-    <Error Text="Multiple checkpoints under $(_OnePageRoot). Keep one named checkpoint per workspace." />
-  </Target>
-
 	<PropertyGroup>
 		<ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
 		<ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
@@ -42,7 +28,8 @@
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
-		<GeneratePackageOnBuild Condition="'$(Configuration)' != 'Debug' Or ('$(OPDebugWithInterfaceSource)' != 'true' And '$(OPDebugWithPortableMappableSource)' != 'true' And '$(OPDebugWithMauiMappableSource)' != 'true')">true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild
+			Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">true</GeneratePackageOnBuild>
 		<Authors>Thomas C. Gregor</Authors>
 		<Owners>IVSoftware LLC</Owners>
 		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
@@ -54,33 +41,19 @@
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
-	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+	<PropertyGroup
+		Condition="'$(Configuration)' == 'Release'">
 		<AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
 		<SignAssembly>true</SignAssembly>
 	</PropertyGroup>
-
-	<ItemGroup>
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.5"
-			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithPortableMappableSource)' != 'true'" />
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj"
-			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithPortableMappableSource)' == 'true'" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<PackageReference
-			Include="IVSoftware.GlyphProvider.Portable"
-			Version="1.2.0-rc" />
-	</ItemGroup>
 
 	<ItemGroup>
 		<None
 			Include="../README.md"
 			Pack="true"
 			PackagePath="/" />
-		<None Remove="img/ivs-nuget-logo.8.png" />
+		<None
+			Remove="img/ivs-nuget-logo.8.png" />
 		<None
 			Include="img/ivs-nuget-logo.8.png"
 			Pack="true"
@@ -88,20 +61,62 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Folder Include="Attributes\" />
+		<Folder
+			Include="Attributes\" />
 	</ItemGroup>
 
 	<Import
 		Project="Sdk.targets"
 		Sdk="Microsoft.NET.Sdk" />
 
-	<ItemGroup>
+	<PropertyGroup
+		Label="Workspace.DebugNuGet">
+		<Configurations>Debug;Release;DebugNuGet</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup
+		Condition="'$(Configuration)' == 'DebugNuGet'">
+		<DebugSymbols>true</DebugSymbols>
+		<Optimize>false</Optimize>
+		<DebugType
+			Condition="'$(DebugType)' == ''">portable</DebugType>
+		<DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup
+		Condition="'$(Configuration)' == 'Debug'">
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+		<PackageReference
+			Include="IVSoftware.GlyphProvider.Portable"
+			Version="1.2.0-rc" />
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" />
+	</ItemGroup>
+
+	<ItemGroup
+		Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-beta.5" />
+		<PackageReference
+			Include="IVSoftware.GlyphProvider.Portable"
+			Version="1.2.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.9"
-			Condition="'$(Configuration)' != 'Debug' Or '$(OPDebugWithInterfaceSource)' != 'true'" />
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj"
-			Condition="'$(Configuration)' == 'Debug' And '$(OPDebugWithInterfaceSource)' == 'true'" />
+			Version="1.0.0-beta.9" />
+	</ItemGroup>
+
+	<ItemGroup
+		Condition="'$(Configuration)' == 'DebugNuGet'">
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Mappable"
+			Version="1.0.0-beta.5" />
+		<PackageReference
+			Include="IVSoftware.GlyphProvider.Portable"
+			Version="1.2.0-rc" />
+		<PackageReference
+			Include="IVSoftware.OnePage.Portable.Interface"
+			Version="1.0.0-beta.9" />
 	</ItemGroup>
 </Project>
