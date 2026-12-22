@@ -22,7 +22,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// Projects active button membership and order from this stack's XML children.
         /// </summary>
         public IReadOnlyList<OPButtonImpl> Buttons => XOP.Elements()
-            .Select(element => element.To<OPButtonImpl>())
+            .Select(element => element.To<OPButtonImpl>()
+                ?? element.To<IOnePagePlatformContext>()?.PortableContext as OPButtonImpl)
             .OfType<OPButtonImpl>()
             .ToArray();
 
