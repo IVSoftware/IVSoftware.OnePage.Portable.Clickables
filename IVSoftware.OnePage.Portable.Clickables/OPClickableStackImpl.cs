@@ -1,4 +1,4 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
@@ -32,7 +32,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// <summary>
         /// Signals completed configuration after the portable model and platform composition are updated.
         /// </summary>
-        public event EventHandler<ConfigurationChangedEventArgs> ConfigurationChanged = delegate { };
+        public event EventHandler ConfigurationChanged = delegate { };
         public event ClickableEventHandler? DescendantClickableEvent;
 
         private OPClickableSinkImpl ClickableSink => _clickableSink ??= new(this, (sender, e) =>
