@@ -17,8 +17,8 @@
 		<AssemblyName>IVSoftware.OnePage.Portable.Clickables</AssemblyName>
 		<Title>IVSoftware.OnePage.Portable.Clickables</Title>
 		<PackageId>IVSoftware.OnePage.Portable.Clickables</PackageId>
-		<Description>Portable clickable gestures and sink routing for OnePage.</Description>
-		<PackageTags>onepage;portable;netstandard;prisma;clickables</PackageTags>
+		<Description>Define OnePage buttons from an enum and handle clicks, presses, long presses, and releases in shared .NET code.</Description>
+		<PackageTags>onepage;portable;netstandard;prisma;clickables;buttons;gestures</PackageTags>
 		<RepositoryType>git</RepositoryType>
 		<RepositoryUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables.git</PackageProjectUrl>
@@ -37,7 +37,7 @@
 		<PackageIcon>ivs-nuget-logo.8.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>Initial 1.0.0-beta.0 package for the Prisma portable breakout. No stable API guarantee.</PackageReleaseNotes>
+		<PackageReleaseNotes>First beta. Configure button stacks from enums and handle input through events or a shared command. APIs may change before the stable release.</PackageReleaseNotes>
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
