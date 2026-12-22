@@ -12,7 +12,7 @@ namespace IVSoftware.OnePage.Portable.Interface.Clickables.Staged
         [OnePagePreset<Empty>()]
         Hidden,
 
-        [OnePagePreset<Blank>()]
+        [OnePagePreset<Blank1x>()]
         Blank1x,
 
         [OnePagePreset<Blank2x>()]
