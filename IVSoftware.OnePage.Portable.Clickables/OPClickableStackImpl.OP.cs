@@ -42,19 +42,13 @@ namespace IVSoftware.OnePage.Portable.Clickables
             get => (IOnePageClickableStack?)base.PlatformContext;
         }
 
-        public override XBoundAttribute XBA
+        /// <summary>
+        /// Preserves the canonical attribute name for clickable stacks.
+        /// </summary>
+        protected override Task InitializeAsync()
         {
-            get
-            {
-                if (_xba is null)
-                {
-                    _xba = new XBoundAttribute(
-                        name: nameof(StdOnePageXAttributeName.opstk),
-                        tag: this);
-                }
-                return _xba;
-            }
+            this.WithSelfBind(StdOnePageXAttributeName.opstk);
+            return Task.CompletedTask;
         }
-        XBoundAttribute? _xba = null;
     }
 }

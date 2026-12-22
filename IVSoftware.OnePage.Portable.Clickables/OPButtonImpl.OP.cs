@@ -51,19 +51,37 @@ namespace IVSoftware.OnePage.Portable.Clickables
             }
         }
 
-        public override XBoundAttribute XBA
+        /// <summary>
+        /// Preserves the canonical attribute name for buttons.
+        /// </summary>
+        protected override Task InitializeAsync()
         {
-            get
+            this.WithSelfBind(StdOnePageXAttributeName.opbutton);
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// Retains the glyph fraction in range, or null to use the presentation default.
+        /// </summary>
+        public double? GlyphAutoPadding
+        {
+            get => _glyphAutoPadding;
+            set
             {
-                if (_xba is null)
+                value = value switch
                 {
-                    _xba = new XBoundAttribute(
-                        name: nameof(StdOnePageXAttributeName.opbutton),
-                        tag: this);
+                    double.NaN => null,
+                    < 0.5 => 0.5,
+                    > 1.0 => 1.0,
+                    _ => value,
+                };
+                if (!Equals(_glyphAutoPadding, value))
+                {
+                    _glyphAutoPadding = value;
+                    OnPropertyChanged();
                 }
-                return _xba;
             }
         }
-        XBoundAttribute? _xba = null;
+        double? _glyphAutoPadding = default;
     }
 }

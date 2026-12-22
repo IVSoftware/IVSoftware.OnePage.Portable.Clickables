@@ -53,19 +53,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
             }
         }
-        public override XBoundAttribute XBA
+
+        /// <summary>
+        /// Preserves the canonical attribute name for clickables.
+        /// </summary>
+        protected override Task InitializeAsync()
         {
-            get
-            {
-                if (_xba is null)
-                {
-                    _xba = new XBoundAttribute(
-                        name: nameof(StdOnePageXAttributeName.opclickable),
-                        tag: this);
-                }
-                return _xba;
-            }
+            this.WithSelfBind(StdOnePageXAttributeName.opclickable);
+            return Task.CompletedTask;
         }
-        XBoundAttribute? _xba = null;
     }
 }
