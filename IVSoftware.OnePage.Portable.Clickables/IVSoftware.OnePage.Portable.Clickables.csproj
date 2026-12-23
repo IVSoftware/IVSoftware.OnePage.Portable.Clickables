@@ -104,19 +104,18 @@
 			Version="1.2.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.10" />
+			Version="1.0.0-rc.0" />
 	</ItemGroup>
 
 	<ItemGroup
 		Condition="'$(Configuration)' == 'DebugNuGet'">
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-beta.6" />
+		<ProjectReference
+			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
 		<PackageReference
 			Include="IVSoftware.GlyphProvider.Portable"
 			Version="1.2.0-rc" />
 		<PackageReference
 			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-beta.10" />
+			Version="1.0.0-rc.0" />
 	</ItemGroup>
 </Project>
