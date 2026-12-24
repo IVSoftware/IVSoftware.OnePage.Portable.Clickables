@@ -1,26 +1,47 @@
 # OnePage Clickables
 
-Which of these buttons would you put on your page?
+An `OPButton` is a .NET MAUI `Button` with a `OnePageId`. Give it an enum value like `EditorActions.Edit` and OnePage can identify the action wherever you put the button.
 
-![Four command bars with icons above or below their captions, followed by Apply and Cancel with icons on the left or right](./IVSoftware.OnePage.Portable.Clickables/img/clickable-styles.png)
+You can implement `IOnePageButton` yourself or start with `OPButton`. It uses this package’s `OPButtonImpl` to handle clicks, presses, long presses and releases in shared .NET code.
 
-The first four rows are the same four actions. The last two stacks put the same pair of actions side by side for comparison. These are captures from the OnePage MAUI demo on Windows. This package supplies the portable .NET behavior behind them.
+## A square Edit button for a horizontal bar
 
-## Start with one button
+Which **Edit** button would you put on your toolbar?
 
-Try a short click on **More** to open a menu, or give a long press a different job. `OPButtonImpl` detects long presses for you. Set `LongPressDelay` to tune the timing.
+| Style | Glyph above | Glyph below |
+| --- | :---: | :---: |
+| Button | ![Edit button with glyph top](./IVSoftware.OnePage.Portable.Clickables/img/edit-button-top.png) | ![Edit button with glyph bottom](./IVSoftware.OnePage.Portable.Clickables/img/edit-button-bottom.png) |
+| Link | ![Edit link with glyph top](./IVSoftware.OnePage.Portable.Clickables/img/edit-link-top.png) | ![Edit link with glyph bottom](./IVSoftware.OnePage.Portable.Clickables/img/edit-link-bottom.png) |
 
-A button can also pass input up the OnePage XML model. Each ancestor that implements `IOnePageClickableSink` gets a chance to handle it. Set `Handled` when the action is complete, or leave it clear for the next sink.
+Set `WidthTracksHeight` to `true` to keep a button square as its height changes. A horizontal stack does this for you.
 
-## Build a horizontal command bar
+The **V** in `OnePageVButtonAppearance` describes the vertical arrangement *inside* the button. Start with `GlyphPlusText`. Add `GlyphOnBottom` to move the pencil below the caption or `Link` to remove the frame. You can combine both flags.
 
-Declare the actions in your own app. Each member names a button. The glyph provider supplies the artwork.
+## A wide Apply button for a vertical stack
+
+For a modal choice like **Apply**, you might want the check mark beside the caption.
+
+| Style | Glyph left | Glyph right |
+| --- | :---: | :---: |
+| Button | ![Apply button with glyph left](./IVSoftware.OnePage.Portable.Clickables/img/apply-button-left.png) | ![Apply button with glyph right](./IVSoftware.OnePage.Portable.Clickables/img/apply-button-right.png) |
+| Link | ![Apply link with glyph left](./IVSoftware.OnePage.Portable.Clickables/img/apply-link-left.png) | ![Apply link with glyph right](./IVSoftware.OnePage.Portable.Clickables/img/apply-link-right.png) |
+
+A vertical stack sets `WidthTracksHeight` to `false`, leaving room for a wider button. The **H** in `OnePageHButtonAppearance` describes the horizontal arrangement of the glyph and caption. Combine `GlyphPlusText` with `GlyphOnRight` for the right column or `Link` for the bottom row.
+
+## Combine buttons in a clickable stack
+
+Group **Edit** with **Add**, **Delete** and **More** to make a command bar. An `OPClickableStackImpl` lets you handle all four buttons with one command.
+
+![A horizontal command bar with Add, Edit, Delete and More](./IVSoftware.OnePage.Portable.Clickables/img/editor-stack.png)
+
+Declare one enum member per button. The appearance attribute applies to the whole group, and each member picks its own glyph.
 
 ```csharp
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using Icon = IVSoftware.OnePage.Portable.Interface.Mappable.Enums.StdOnePageIcons;
 
-[OnePageVButtonAppearance(OnePageVButtonAppearance.GlyphPlusText)]
+[OnePageVButtonAppearance(OnePageVButtonAppearance.GlyphPlusText |
+                          OnePageVButtonAppearance.Link)]
 public enum EditorActions
 {
     [OnePageGlyph<Icon>(Icon.Add)] Add,
@@ -29,8 +50,6 @@ public enum EditorActions
     [OnePageGlyph<Icon>(Icon.EllipsisHorizontal)] More
 }
 ```
-
-The **V** describes the vertical arrangement **inside** each button. The stack runs horizontally. Add `GlyphOnBottom` to move the icon below the caption, `Link` to remove the button frame, or both for the fourth row.
 
 ### Try it in a console app
 
@@ -58,13 +77,19 @@ bar.ItemClickedCommand = new OPCommand<ItemClickedCommandContext>(context =>
 });
 
 // Supply the click a native button would ordinarily send.
-var add = bar.Buttons.Single(b => Equals(b.OnePageId, EditorActions.Add));
-add.PerformClickableEvent(add, new ClickableEventArgs(add, ClickableEventType.Clicked));
+var edit = bar.Buttons.Single(b => Equals(b.OnePageId, EditorActions.Edit));
+edit.PerformClickableEvent(edit, new ClickableEventArgs(edit, ClickableEventType.Clicked));
 ```
 
-The console prints **Clicked Add**. The command filters for clicks because it also receives presses, long presses and releases. Use `context.Item.OnePageId` to identify an action even when you rearrange the bar.
+The console prints **Clicked Edit**. The command filters for clicks because it also receives presses, long presses and releases. Use `context.Item.OnePageId` to identify an action even when you rearrange the bar.
 
-## Stack Apply and Cancel vertically
+Want a long press on **Edit** to do something different? Handle `ClickableEventType.LongPressed` in the same command and set `LongPressDelay` on the button to tune the timing.
+
+A button can also pass input up the OnePage XML model. Each ancestor that implements `IOnePageClickableSink` gets a chance to handle it. Set `Handled` when the action is complete, or leave it clear for the next sink.
+
+### Stack Apply and Cancel vertically
+
+![Apply above Cancel with the check boxes on the left](./IVSoftware.OnePage.Portable.Clickables/img/apply-cancel-stack.png)
 
 Append this to the same program. The built-in `ApplyCancelGOL` enum puts the glyph on the left. Swap in `ApplyCancelGOR` to move it to the right.
 
