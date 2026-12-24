@@ -2,7 +2,7 @@
 
 Which of these buttons would you put on your page?
 
-![Four command bars with icons above or below their captions, followed by Apply and Cancel with icons on the left or right](https://raw.githubusercontent.com/IVSoftware/IVSoftware.OnePage.Portable.Clickables/master/IVSoftware.OnePage.Portable.Clickables/img/clickable-styles.png)
+![Four command bars with icons above or below their captions, followed by Apply and Cancel with icons on the left or right](./IVSoftware.OnePage.Portable.Clickables/img/clickable-styles.png)
 
 The first four rows are the same four actions. The last two stacks put the same pair of actions side by side for comparison. These are captures from the OnePage MAUI demo on Windows. This package supplies the portable .NET behavior behind them.
 

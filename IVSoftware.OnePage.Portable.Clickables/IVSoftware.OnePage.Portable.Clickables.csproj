@@ -49,9 +49,7 @@
 
 	<ItemGroup>
 		<None
-			Include="../README.md"
-			Pack="true"
-			PackagePath="/" />
+			Include="../README.md" />
 		<None
 			Remove="img/ivs-nuget-logo.8.png" />
 		<None
@@ -59,6 +57,28 @@
 			Pack="true"
 			PackagePath="/" />
 	</ItemGroup>
+
+	<!-- GitHub resolves relative images in the current branch. NuGet requires an absolute URL on a trusted host. -->
+	<Target
+		Name="PreparePackageReadme"
+		BeforeTargets="_GetPackageFiles">
+		<PropertyGroup>
+			<_ReadmeImages>$(MSBuildProjectName)/img/</_ReadmeImages>
+			<_RawImages>https://raw.githubusercontent.com/IVSoftware/$(MSBuildProjectName)/master/$(_ReadmeImages)</_RawImages>
+			<_PackageReadmePath>$(IntermediateOutputPath)$(PackageReadmeFile)</_PackageReadmePath>
+		</PropertyGroup>
+		<WriteLinesToFile
+			File="$(_PackageReadmePath)"
+			Lines="$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../README.md').Replace('./$(_ReadmeImages)', '$(_RawImages)').TrimEnd())"
+			Overwrite="true"
+			WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<None
+				Include="$(_PackageReadmePath)"
+				Pack="true"
+				PackagePath="/" />
+		</ItemGroup>
+	</Target>
 
 	<ItemGroup>
 		<Folder
