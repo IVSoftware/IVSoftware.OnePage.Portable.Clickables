@@ -4,9 +4,7 @@
 		<ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
 	</PropertyGroup>
 
-	<Import
-		Project="Sdk.props"
-		Sdk="Microsoft.NET.Sdk" />
+	<Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
 
 	<PropertyGroup>
 		<TargetFramework>netstandard2.0</TargetFramework>
@@ -28,8 +26,7 @@
 		<AssemblyVersion>$(BaseVersion).0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
 		<IsPackable>true</IsPackable>
-		<GeneratePackageOnBuild
-			Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">true</GeneratePackageOnBuild>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">true</GeneratePackageOnBuild>
 		<Authors>Thomas C. Gregor</Authors>
 		<Owners>IVSoftware LLC</Owners>
 		<Copyright>Copyright © 2026 IVSoftware LLC</Copyright>
@@ -41,102 +38,64 @@
 		<DebugType>embedded</DebugType>
 	</PropertyGroup>
 
-	<PropertyGroup
-		Condition="'$(Configuration)' == 'Release'">
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
 		<AssemblyOriginatorKeyFile>D:\PFX\ivsoft-240410.pfx</AssemblyOriginatorKeyFile>
 		<SignAssembly>true</SignAssembly>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<None
-			Include="../README.md" />
-		<None
-			Remove="img/ivs-nuget-logo.8.png" />
-		<None
-			Include="img/ivs-nuget-logo.8.png"
-			Pack="true"
-			PackagePath="/" />
+	  <Compile Remove="Attributes\**" />
+	  <EmbeddedResource Remove="Attributes\**" />
+	  <None Remove="Attributes\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="../README.md" />
+		<None Remove="img/ivs-nuget-logo.8.png" />
+		<None Include="img/ivs-nuget-logo.8.png" Pack="true" PackagePath="/" />
 	</ItemGroup>
 
 	<!-- GitHub resolves relative images in the current branch. NuGet requires an absolute URL on a trusted host. -->
-	<Target
-		Name="PreparePackageReadme"
-		BeforeTargets="_GetPackageFiles">
+	<Target Name="PreparePackageReadme" BeforeTargets="_GetPackageFiles">
 		<PropertyGroup>
 			<_ReadmeImages>$(MSBuildProjectName)/img/</_ReadmeImages>
 			<_RawImages>https://raw.githubusercontent.com/IVSoftware/$(MSBuildProjectName)/master/$(_ReadmeImages)</_RawImages>
 			<_PackageReadmePath>$(IntermediateOutputPath)$(PackageReadmeFile)</_PackageReadmePath>
 		</PropertyGroup>
-		<WriteLinesToFile
-			File="$(_PackageReadmePath)"
-			Lines="$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../README.md').Replace('./$(_ReadmeImages)', '$(_RawImages)').TrimEnd())"
-			Overwrite="true"
-			WriteOnlyWhenDifferent="true" />
+		<WriteLinesToFile File="$(_PackageReadmePath)" Lines="$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/../README.md').Replace('./$(_ReadmeImages)', '$(_RawImages)').TrimEnd())" Overwrite="true" WriteOnlyWhenDifferent="true" />
 		<ItemGroup>
-			<None
-				Include="$(_PackageReadmePath)"
-				Pack="true"
-				PackagePath="/" />
+			<None Include="$(_PackageReadmePath)" Pack="true" PackagePath="/" />
 		</ItemGroup>
 	</Target>
 
-	<ItemGroup>
-		<Folder
-			Include="Attributes\" />
-	</ItemGroup>
+	<Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 
-	<Import
-		Project="Sdk.targets"
-		Sdk="Microsoft.NET.Sdk" />
-
-	<PropertyGroup
-		Label="Workspace.DebugNuGet">
+	<PropertyGroup Label="Workspace.DebugNuGet">
 		<Configurations>Debug;Release;DebugNuGet</Configurations>
 	</PropertyGroup>
 
-	<PropertyGroup
-		Condition="'$(Configuration)' == 'DebugNuGet'">
+	<PropertyGroup Condition="'$(Configuration)' == 'DebugNuGet'">
 		<DebugSymbols>true</DebugSymbols>
 		<Optimize>false</Optimize>
-		<DebugType
-			Condition="'$(DebugType)' == ''">portable</DebugType>
+		<DebugType Condition="'$(DebugType)' == ''">portable</DebugType>
 		<DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
 	</PropertyGroup>
 
-	<ItemGroup
-		Condition="'$(Configuration)' == 'Debug'">
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
-		<PackageReference
-			Include="IVSoftware.GlyphProvider.Portable"
-			Version="1.2.0-rc" />
-		<ProjectReference
-			Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" />
+	<ItemGroup Condition="'$(Configuration)' == 'Debug'">
+		<ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable\IVSoftware.OnePage.Portable.Mappable.csproj" />
+		<PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
+		<ProjectReference Include="..\..\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface\IVSoftware.OnePage.Portable.Interface.csproj" />
 	</ItemGroup>
 
-	<ItemGroup
-		Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-rc.0" />
-		<PackageReference
-			Include="IVSoftware.GlyphProvider.Portable"
-			Version="1.2.0-rc" />
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-rc.1" />
+	<ItemGroup Condition="'$(Configuration)' != 'Debug' And '$(Configuration)' != 'DebugNuGet'">
+		<PackageReference Include="IVSoftware.OnePage.Portable.Mappable" Version="1.0.0-rc.0" />
+		<PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
+		<PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-rc.1" />
 	</ItemGroup>
 
-	<ItemGroup
-		Condition="'$(Configuration)' == 'DebugNuGet'">
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Mappable"
-			Version="1.0.0-rc.0" />
-		<PackageReference
-			Include="IVSoftware.GlyphProvider.Portable"
-			Version="1.2.0-rc" />
-		<PackageReference
-			Include="IVSoftware.OnePage.Portable.Interface"
-			Version="1.0.0-rc.1" />
+	<ItemGroup Condition="'$(Configuration)' == 'DebugNuGet'">
+		<PackageReference Include="IVSoftware.OnePage.Portable.Mappable" Version="1.0.0-rc.0" />
+		<PackageReference Include="IVSoftware.GlyphProvider.Portable" Version="1.2.0-rc" />
+		<PackageReference Include="IVSoftware.OnePage.Portable.Interface" Version="1.0.0-rc.1" />
 	</ItemGroup>
 </Project>
