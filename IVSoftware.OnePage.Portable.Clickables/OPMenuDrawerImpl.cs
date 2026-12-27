@@ -66,6 +66,21 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// </summary>
         public Type? MenuConfig => this[Edge];
 
+        /// <summary>Projects the accepted navigation target for the displayed menu.</summary>
+        public Enum? HighlightedItem
+        {
+            get => _highlightedItem;
+            set
+            {
+                var next = value is not null && value.GetType() == MenuConfig &&
+                    OnePageMenuHighlightAttribute.IsEnabledFor(value) ? value : null;
+                if (Equals(_highlightedItem, next)) return;
+                _highlightedItem = next;
+                OnPropertyChanged();
+            }
+        }
+        private Enum? _highlightedItem;
+
         /// <summary>
         /// Retains the default declaration independently of the last registered or presented configuration.
         /// </summary>
