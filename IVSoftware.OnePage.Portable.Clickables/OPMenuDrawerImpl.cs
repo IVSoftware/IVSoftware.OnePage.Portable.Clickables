@@ -252,7 +252,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         {
             DescendantClickableEvent?.Invoke(sender, e);
             if (e.EventType == ClickableEventType.Released &&
-                !e.Handled && Buttons.Any(button => ReferenceEquals(button, sender)))
+                e.CanExecuteDefault && Buttons.Any(button => ReferenceEquals(button, sender)))
             {
                 TryDismiss();
             }

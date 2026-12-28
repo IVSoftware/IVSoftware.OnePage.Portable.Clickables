@@ -84,6 +84,7 @@ foreach (var invalid in new[] { typeof(MissingNine), typeof(DuplicateNine), type
 }
 config.Configure(GestureSurfacePreset._2x2);
 Check(Equals(surface.ZoneAt(.5,.5), SurfaceQuadrant.BottomRight));
+await ClickableWalkChecks.RunAsync(Check);
 Console.WriteLine($"{checks} checks passed");
 enum Actions
 {

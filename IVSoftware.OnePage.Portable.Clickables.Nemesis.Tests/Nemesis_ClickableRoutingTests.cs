@@ -111,7 +111,7 @@ public sealed class Nemesis_ClickableRoutingTests
             {
                 Assert.AreSame(sink, sender);
                 Assert.AreSame(input, e);
-                Assert.Contains<IOnePageClickableSink>(sink, e.Visited);
+                Assert.Contains<object>(sink, e.Visited);
                 trace.Enqueue(name);
             };
         }

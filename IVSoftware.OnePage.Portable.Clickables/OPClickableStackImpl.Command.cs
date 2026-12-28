@@ -36,7 +36,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
             {
                 var command = ItemClickedCommand;
                 var context = new ItemClickedCommandContext(opc, e);
-                if (command?.CanExecute(context) == true)
+                if (e.CanExecuteDefault && command?.CanExecute(context) == true)
                 {
                     command.Execute(context);
                 }

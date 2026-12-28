@@ -2,6 +2,7 @@ using IVSoftware.OnePage.Portable.Interface.Mappable.PCI;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
 using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Events;
 using IVSoftware.OnePage.Portable.Mappable.Events;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Mappable;
@@ -36,13 +37,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 return;
             }
 
-            if (IsOnePageClickableSource &&
-                (OnePageId.GetOnePageAttribute<OnePageWalkSinksAttribute>() ??
-                 OnePageId.GetType().GetOnePageAttribute<OnePageWalkSinksAttribute>())?.Enabled != false)
-            {
-                WalkSinks(e);
-            }
-
+            if (!e.TryBeginClickableWalk(this)) return;
 
             switch (e.EventType)
             {
@@ -64,8 +59,11 @@ namespace IVSoftware.OnePage.Portable.Clickables
                     break;
                 default:
                     this.ThrowHard<NotSupportedException>($"The {e.EventType.ToFullKey()} case is not supported.");
-                    break;
+                    return;
             }
+
+            if (e.Scope != WalkScope.Self && e.CanContinueWalk)
+                WalkSinks(e);
         }
 
         protected virtual void OnPressed(ClickableEventArgs e)
@@ -90,23 +88,18 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
         protected virtual void WalkSinks(ClickableEventArgs e)
         {
-            foreach (var xop in XOP.AncestorsAndSelf())
-            {
-                var sinks = xop.Attributes()
-                    .OfType<XBoundAttribute>()
-                    .Select(attribute => attribute.Tag)
-                    .OfType<IOnePageClickableSink>()
-                    .Where(sink => !ReferenceEquals(sink, this))
-                    .ToArray();
+            var nodes = e.Scope == WalkScope.Local ? new[] { XOP } : XOP.AncestorsAndSelf();
+            var sinks = nodes.SelectMany(node => node.Attributes())
+                .OfType<XBoundAttribute>()
+                .Select(attribute => attribute.Tag)
+                .OfType<IOnePageClickableSink>()
+                .Where(sink => !ReferenceEquals(sink, this))
+                .ToArray();
 
-                foreach (var sink in sinks)
-                {
-                    sink.SinkClickableEvent(this, e);
-                    if (e.Handled)
-                    {
-                        return;
-                    }
-                }
+            foreach (var sink in sinks)
+            {
+                sink.SinkClickableEvent(this, e);
+                if (!e.CanContinueWalk) break;
             }
         }
 
@@ -188,11 +181,12 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 {
                     _wdtLongPress = new WatchdogTimer { Interval = LongPressDelay };
                     WDTLongPressed.EpochInitialized += (sender, e) => IsLongPress = false;
-                    WDTLongPressed.RanToCompletion += async (sender, _) =>
+                    WDTLongPressed.RanToCompletion += (sender, _) =>
                     {
-                        PerformClickableEvent(
-                            this,
-                            new ClickableEventArgs(this, ClickableEventType.LongPressed));
+                        // Enter through the attached clickable just like native input so
+                        // its default command can observe the completed portable walk.
+                        var source = PlatformContext as IOnePageClickable ?? this;
+                        source.PerformClickableEvent(this, new ClickableEventArgs(this, ClickableEventType.LongPressed));
                     };
                 }
                 return _wdtLongPress;

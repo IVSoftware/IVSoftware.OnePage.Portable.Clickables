@@ -1,8 +1,5 @@
 ﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
-using IVSoftware.OnePage.Portable.Interface.Mappable;
-using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
-using IVSoftware.Portable.Common.Exceptions;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -29,22 +26,13 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// </remarks>
         public virtual void SinkClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
         {
-            if (e.Visited.Add(owner))
+            if (e.OriginalOnePageId is null)
             {
-                var enabled = sender.OnePageId.GetOnePageAttribute<OnePageWalkSinksAttribute>()?.Enabled;
-                if (enabled is not false || e.Visited.Count == 1)
-                {
-                    DescendantClickableEvent?.Invoke(sender, e);
-                }
-                if (enabled is false)
-                {
-                    e.Handled = true;
-                }
+                // A command can address this sink directly without initiating an ancestor walk.
+                if (!e.TryBeginClickableWalk(sender)) return;
             }
-            else
-            {
-                owner.ThrowHard<InvalidOperationException>("CRITICAL FAULT: Unexpected Reentry");
-            }
+            if (e.TryVisit(owner))
+                DescendantClickableEvent?.Invoke(sender, e);
         }
     }
 }
