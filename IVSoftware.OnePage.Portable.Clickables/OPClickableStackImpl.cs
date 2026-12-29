@@ -92,12 +92,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
             // Complete the XML composition before notifying either peer's subscribers.
             foreach (var button in previous.Values)
             {
+                button.Group = null;
                 button.XOP.Remove();
             }
             foreach (var button in buttons)
             {
                 XOP.Add(button.XOP);
             }
+            ConfigureGroups(buttons);
             _stackConfig = type;
             ApplyButtonOrientation();
             OnPropertyChanged(nameof(StackConfig));

@@ -64,7 +64,11 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
             if (e.Scope != WalkScope.Self && e.CanContinueWalk)
                 WalkSinks(e);
+            if (e.EventType == ClickableEventType.Clicked)
+                OnClickCompleted(e);
         }
+
+        protected virtual void OnClickCompleted(ClickableEventArgs e) { }
 
         protected virtual void OnPressed(ClickableEventArgs e)
         {

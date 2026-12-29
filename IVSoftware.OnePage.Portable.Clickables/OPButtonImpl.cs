@@ -1,8 +1,7 @@
 using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
-using IVSoftware.Portable;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
@@ -25,18 +24,104 @@ namespace IVSoftware.OnePage.Portable.Clickables
         }
         bool _isVisible = true;
 
-        public Enum? Glyph
+        public OnePageButtonBehavior Behavior
         {
-            get => _glyph;
+            get => _behavior;
             set
             {
-                if (!Equals(_glyph, value))
-                {
-                    _glyph = value;
-                    OnPropertyChanged();
-                }
+                if (_behavior == value) return;
+                _behavior = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(EffectiveGlyph));
             }
         }
-        Enum? _glyph = default;
+        private OnePageButtonBehavior _behavior;
+
+        public bool? IsChecked
+        {
+            get => _isChecked;
+            set
+            {
+                if (Behavior == OnePageButtonBehavior.Radio && Group is { } group)
+                    group.Change(this, value);
+                else
+                    SetChecked(value);
+            }
+        }
+        private bool? _isChecked;
+
+        internal OPClickableStackImpl.RadioGroup? Group { get; set; }
+
+        internal void SetChecked(bool? value)
+        {
+            if (_isChecked == value) return;
+            _isChecked = value;
+            OnPropertyChanged(nameof(IsChecked));
+            OnPropertyChanged(nameof(EffectiveGlyph));
+        }
+
+        public bool IsRadioBusy => Group?.IsBusy == true;
+
+        internal void NotifyRadioBusy() => OnPropertyChanged(nameof(IsRadioBusy));
+
+        protected override void OnClicked(ClickableEventArgs e)
+        {
+            if (IsRadioBusy) e.Handled = true;
+            else base.OnClicked(e);
+        }
+
+        protected override void OnClickCompleted(ClickableEventArgs e)
+        {
+            if (e.CanExecuteDefault) Toggle();
+            Group?.Observe(e);
+        }
+
+        /// <summary>Apply the button's checked action without synthesizing pointer input.</summary>
+        public void Toggle()
+        {
+            if (IsRadioBusy) return;
+            if (Behavior == OnePageButtonBehavior.Toggle)
+                IsChecked = IsChecked != true;
+            else if (Behavior == OnePageButtonBehavior.Radio)
+                IsChecked = IsChecked != true || Group?.Policy.Behavior != RadioBehavior.Hybrid;
+        }
+
+        public Enum? Glyph { get => _glyph; set => SetGlyph(ref _glyph, value); }
+        public Enum? GlyphTrue { get => _true; set => SetGlyph(ref _true, value); }
+        public Enum? GlyphFalse { get => _false; set => SetGlyph(ref _false, value); }
+        public Enum? GlyphIndeterminate { get => _indeterminate; set => SetGlyph(ref _indeterminate, value); }
+        private Enum? _glyph, _true, _false, _indeterminate;
+
+        private void SetGlyph(ref Enum? field, Enum? value,
+            [System.Runtime.CompilerServices.CallerMemberName] string name = "")
+        {
+            if (Equals(field, value)) return;
+            field = value;
+            OnPropertyChanged(name);
+            OnPropertyChanged(nameof(EffectiveGlyph));
+        }
+
+        /// <summary>Resolve the current state first, with the ordinary glyph as fallback.</summary>
+        public Enum? EffectiveGlyph
+        {
+            get
+            {
+                if (Behavior != OnePageButtonBehavior.Momentary)
+                {
+                    var state = IsChecked switch
+                    {
+                        true => GlyphTrue, false => GlyphFalse, null => GlyphIndeterminate
+                    };
+                    if (state != null) return state;
+                    if (IsChecked.HasValue && Declared(IsChecked) is { } declared) return declared;
+                }
+                return Glyph ?? Declared(null);
+
+                #region L o c a l F x
+                Enum? Declared(bool? state) => OnePageId.GetOnePageAttributes<OnePageGlyphAttribute>()
+                    .LastOrDefault(a => a.IsChecked == state)?.Glyph;
+                #endregion L o c a l F x
+            }
+        }
     }
 }
