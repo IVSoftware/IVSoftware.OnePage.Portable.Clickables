@@ -53,13 +53,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
         private bool IsClosing => !_isPresented && _presentationCompletion?.Task.IsCompleted == false;
 
         /// <summary>
-        /// Projects the selected edge's retained children from the authoritative XML branch.
+        /// The selected menu retains ordered references to the actual portable buttons.
         /// </summary>
-        public IReadOnlyList<OPButtonImpl> Buttons => FindBranch(Edge)?
-            .Elements(nameof(StdOnePageXElementName.menuitem))
-            .Select(element => element.To<OPButtonImpl>()
-                ?? element.To<IOnePagePlatformContext>()?.PortableContext as OPButtonImpl)
-            .OfType<OPButtonImpl>().ToArray() ?? Array.Empty<OPButtonImpl>();
+        public IReadOnlyList<OPButtonImpl> Buttons { get; private set; } = Array.Empty<OPButtonImpl>();
 
         /// <summary>
         /// Reads the selected configuration's bound type without rebuilding its buttons.
@@ -150,9 +146,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
                     {
                         if (_isPresented || IsClosing) return;
                         if (DefaultPresentedConfiguration is { } preset) Configure(preset);
+                        else if (this[DefaultEdge] is { } type) Configure(type);
                         if (this[DefaultEdge] is not null)
                         {
-                            SelectBranch(DefaultEdge);
                             SetPresented(true);
                         }
                         else
@@ -212,10 +208,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 .Edge 
                 ?? MenuDrawerEdge.Left;
 
-            var changed = this[edge] != type;
-            var previousPreset = (FindBranch(edge)?.Attribute("preset") as XBoundAttribute)?.Tag;
-            this[edge] = type;
-            var branch = FindBranch(edge)!;
+            var branch = ConfigureBranch(edge, type, out var changed);
+            var previousPreset = (branch.Attribute("preset") as XBoundAttribute)?.Tag;
             var presetChanged = e.Preset is not null && !Equals(previousPreset, e.Preset);
             if (e.Preset is { } preset && presetChanged)
             {
@@ -267,10 +261,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
         {
             lock (_presentationGate)
             {
-                if (IsClosing || _isPresented && MenuConfig == typeof(T)) return;
+                if (IsClosing) return;
                 Configure<T>();
-                var edge = typeof(T).GetOnePageAttribute<OnePageMenuDrawerEdgeAttribute>()?.Edge ?? MenuDrawerEdge.Left;
-                SelectBranch(edge);
                 SetPresented(true);
             }
         }
@@ -306,11 +298,16 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// <summary>
         /// Publishes the completed model projection before presentation begins.
         /// </summary>
-        private void SelectBranch(MenuDrawerEdge edge, bool configurationChanged = false)
+        private void SelectBranch(MenuDrawerEdge edge, bool configurationChanged)
         {
             if (_edge != edge || configurationChanged)
             {
+                foreach (var button in Buttons)
+                    if (ReferenceEquals(button.MenuDrawer, this)) button.MenuDrawer = null;
+
                 _edge = edge;
+                Buttons = FindBranch(edge)?.Annotation<MenuItems>()?.Buttons ?? Array.Empty<OPButtonImpl>();
+                foreach (var button in Buttons) button.MenuDrawer = this;
                 OnPropertyChanged(nameof(MenuConfig));
                 OnPropertyChanged(nameof(Edge));
                 OnPropertyChanged(nameof(Buttons));

@@ -2,16 +2,24 @@ using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Clickables;
 using IVSoftware.OnePage.Portable.Interface.Clickables.Events;
 using IVSoftware.OnePage.Portable.Interface.Mappable;
+using System.Xml.Linq;
 
 namespace IVSoftware.OnePage.Portable.Clickables
 {
     partial class OPButtonImpl
     {
-        // A menu item routes through its own drawer branch. Its destination owns the tab OPID.
-        internal static OPButtonImpl CreateMenuItem(Enum destination)
-            => new OPButtonImpl(indexInTab: false) { OnePageId = destination, WidthTracksHeight = false };
+        // Membership is a presentation relationship. The destination owns the XML ancestry.
+        internal OPMenuDrawerImpl? MenuDrawer { get; set; }
 
-        private OPButtonImpl(bool indexInTab) : base(indexInTab) { }
+        private protected override IEnumerable<IOnePageClickableSink> AncestorSinks()
+        {
+            if (MenuDrawer is not { } drawer) return base.AncestorSinks();
+
+            // Visit the presenting drawer, then ascend once. Detached commands have
+            // no declaration ancestry and inherit the drawer's application context.
+            var source = XOP.Parent is null ? drawer.XOP : XOP;
+            return new IOnePageClickableSink[] { drawer }.Concat(Sinks(source.Ancestors().Attributes()));
+        }
 
         /// <summary>
         /// Retains button visibility through the existing portable notification stream.

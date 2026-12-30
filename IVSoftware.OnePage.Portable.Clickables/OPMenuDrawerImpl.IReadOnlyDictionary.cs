@@ -1,4 +1,6 @@
-﻿using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
+﻿using IVSoftware.OnePage.Portable.Interface.Clickables;
+using IVSoftware.OnePage.Portable.Interface.Mappable;
+using IVSoftware.OnePage.Portable.Interface.Mappable.Attributes;
 using IVSoftware.OnePage.Portable.Interface.Views;
 using IVSoftware.OnePage.Portable.Mappable;
 using IVSoftware.Portable.Common.Attributes;
@@ -14,87 +16,53 @@ namespace IVSoftware.OnePage.Portable.Clickables
     public partial class OPMenuDrawerImpl
         : IReadOnlyDictionary<MenuDrawerEdge, Type?>
     {
-        [Indexer]
-        public Type? this[MenuDrawerEdge key]
+        private sealed class MenuItems(IOnePageDualKeyLookup lookup, IReadOnlyList<OPButtonImpl> buttons)
         {
-            get =>
-                XOP
-                .Elements()
-                .FirstOrDefault(_ => Equals(_.ToOPID(), key))
-                ?.To<Type>();
+            public IOnePageDualKeyLookup Lookup { get; } = lookup;
+            public IReadOnlyList<OPButtonImpl> Buttons { get; } = buttons;
+        }
 
-            private set
+        [Indexer]
+        public Type? this[MenuDrawerEdge key] => FindBranch(key)?.To<Type>();
+
+        private XElement ConfigureBranch(MenuDrawerEdge edge, Type type, out bool changed)
+        {
+            var branch = FindBranch(edge);
+            var tabs = Framework.Tabs;
+            var lookup = tabs.DKL[tabs.ActiveTab];
+            changed = branch?.To<Type>() != type || !ReferenceEquals(branch?.Annotation<MenuItems>()?.Lookup, lookup);
+            if (!changed) return branch!;
+
+            var indexed = !type.IsDefined(typeof(DualKeyLookupIgnoreAttribute), false);
+            var buttons = Enum.GetValues(type).Cast<Enum>().Distinct()
+                .Where(item => type.GetField(item.ToString())
+                    ?.IsDefined(typeof(OnePageIgnoreAttribute), false) != true)
+                .Select(localResolveButton)
+                .ToList().AsReadOnly();
+
+            if (branch is null)
+                branch = new XElement(nameof(StdOnePageXElementName.config)).WithBoundOPID(edge);
+            else
             {
-                var oldValue = this[key];
-                if (!Equals(value, oldValue))
-                {
-                    XElement? xop =
-                        FindBranch(key);
-                    if (value is null)
-                    {
-                        // ^ Null guard
-                        // Do not combine these clauses.
-                        if (xop is null)
-                        {   /* G T K */
-                            // N O O P
-                        }
-                        else
-                        {
-                            foreach (var item in xop.Elements().ToArray())
-                            {
-                                foreach (var xba in item.Attributes().OfType<XBoundAttribute>())
-                                {
-                                    xba.Tag = null!;
-                                }
-                            }
-                            xop.Remove();
-                        }
-                    }
-                    else
-                    {
-                        if(xop is null)
-                        {
-                            xop = 
-                                new XElement(nameof(StdOnePageXElementName.config))
-                                .WithBoundOPID(key)
-                                .WithBoundAttributeValue(
-                                    value, 
-                                    StdOnePageXAttributeName.type,
-                                    $"[{value.Name}]")
-                                .WithAddLast(XOP);
-                        }
-                        else
-                        {
-                            xop.Elements().Remove();
-                            xop.Attribute("preset")?.Remove();
-                            xop
-                                .Attribute(nameof(StdOnePageXAttributeName.type))
-                                ?.Remove();
-                            xop.SetBoundAttributeValue(
-                                value,
-                                    StdOnePageXAttributeName.type,
-                                    $"[{value.Name}]");
-                        }
-                        localOnConfigurationAdded();
-
-                        #region L o c a l F x
-                        void localOnConfigurationAdded()
-                        {
-                            // Build each button on the actual menuitem node used by ancestor routing.
-                            foreach (var item in Enum.GetValues(value).Cast<Enum>().Distinct()
-                                .Where(member => member.GetType().GetField(member.ToString())
-                                    ?.IsDefined(typeof(OnePageIgnoreAttribute), false) != true))
-                            {
-                                var opButton = OPButtonImpl.CreateMenuItem(item);
-                                opButton.XOP.Name = nameof(StdOnePageXElementName.menuitem);
-                                opButton.ReverseLookupXBA()?.Value = $"[{item.ToText()}]";
-                                opButton.PXOP = xop;
-                            }
-                        }
-                        #endregion L o c a l F x
-                    }
-                }
+                branch.Attribute("preset")?.Remove();
+                branch.Attribute(nameof(StdOnePageXAttributeName.type))?.Remove();
+                branch.RemoveAnnotations<MenuItems>();
             }
+            branch.AddAnnotation(new MenuItems(lookup, buttons));
+            branch.SetBoundAttributeValue(type, StdOnePageXAttributeName.type, $"[{type.Name}]");
+            if (branch.Parent is null) XOP.Add(branch);
+            return branch;
+
+            #region L o c a l F x
+            OPButtonImpl localResolveButton(Enum item)
+            {
+                if (indexed && lookup.TryGetValue(item, out var node) &&
+                    node.To<IOnePageButton>()?.PortableContext is OPButtonImpl retained)
+                    return retained;
+
+                return new OPButtonImpl { OnePageId = item, WidthTracksHeight = false };
+            }
+            #endregion L o c a l F x
         }
 
         public IEnumerable<MenuDrawerEdge> Keys =>

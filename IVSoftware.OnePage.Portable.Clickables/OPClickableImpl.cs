@@ -92,20 +92,24 @@ namespace IVSoftware.OnePage.Portable.Clickables
 
         protected virtual void WalkSinks(ClickableEventArgs e)
         {
-            var nodes = e.Scope == WalkScope.Local ? new[] { XOP } : XOP.AncestorsAndSelf();
-            var sinks = nodes.SelectMany(node => node.Attributes())
-                .OfType<XBoundAttribute>()
-                .Select(attribute => attribute.Tag)
-                .OfType<IOnePageClickableSink>()
-                .Where(sink => !ReferenceEquals(sink, this))
-                .ToArray();
+            var route = Sinks(XOP.Attributes());
+            if (e.Scope == WalkScope.Ancestors)
+                route = route.Concat(AncestorSinks());
 
+            // A click can replace the displayed menu. Finish this walk on its original route.
+            var sinks = route.Where(sink => !ReferenceEquals(sink, this)).ToArray();
             foreach (var sink in sinks)
             {
                 sink.SinkClickableEvent(this, e);
                 if (!e.CanContinueWalk) break;
             }
         }
+
+        private protected virtual IEnumerable<IOnePageClickableSink> AncestorSinks()
+            => Sinks(XOP.Ancestors().Attributes());
+
+        private protected static IEnumerable<IOnePageClickableSink> Sinks(IEnumerable<XAttribute> attributes)
+            => attributes.OfType<XBoundAttribute>().Select(a => a.Tag).OfType<IOnePageClickableSink>();
 
         /// <summary>
         /// Permits ancestor walking at runtime; a member's declarative opt-out still takes precedence.

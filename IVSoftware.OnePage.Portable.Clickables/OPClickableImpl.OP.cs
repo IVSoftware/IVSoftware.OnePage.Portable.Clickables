@@ -27,9 +27,6 @@ namespace IVSoftware.OnePage.Portable.Clickables
         {
         }
 
-        private protected OPClickableImpl(bool indexInTab)
-            : base(null, selfBind: true, indexInTab: indexInTab) { }
-
         /// <summary>
         /// Exposes the platform peer through the shared component contract.
         /// </summary>
