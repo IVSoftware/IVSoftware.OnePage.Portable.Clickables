@@ -24,7 +24,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         private long _presentationId;
 
         /// <summary>
-        /// Waits until the current drawer has finished closing; an idle drawer completes immediately.
+        /// Waits for closure or supersession of the current presentation; an idle drawer completes immediately.
         /// </summary>
         public TaskAwaiter GetAwaiter()
         {
@@ -41,16 +41,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
         }
 
         /// <summary>
-        /// Settles the matching closed presentation after its motion owner has finished cleanup.
+        /// Acknowledges the motion owner's completed close for the matching presentation.
         /// </summary>
         public bool TryCompletePresentation(long presentationId)
         {
             lock (_presentationGate)
-                return !_isPresented && presentationId == _presentationId
+                return presentationId == _presentationId
                     && _presentationCompletion?.TrySetResult(true) == true;
         }
-
-        private bool IsClosing => !_isPresented && _presentationCompletion?.Task.IsCompleted == false;
 
         /// <summary>
         /// The selected menu retains ordered references to the actual portable buttons.
@@ -144,7 +142,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 {
                     if (value)
                     {
-                        if (_isPresented || IsClosing) return;
+                        if (_isPresented) return;
                         if (DefaultPresentedConfiguration is { } preset) Configure(preset);
                         else if (this[DefaultEdge] is { } type) Configure(type);
                         if (this[DefaultEdge] is not null)
@@ -236,7 +234,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
         private OPClickableSinkImpl? _clickableSink;
 
         /// <summary>
-        /// Relays item input and dismisses the current drawer when its item is released.
+        /// Relays item input, retaining the shield for declared parents and dismissing released leaves.
         /// </summary>
         /// <remarks>
         /// Release continues walking to application listeners. An old item's release cannot
@@ -246,7 +244,9 @@ namespace IVSoftware.OnePage.Portable.Clickables
         {
             DescendantClickableEvent?.Invoke(sender, e);
             if (e.EventType == ClickableEventType.Released &&
-                e.CanExecuteDefault && Buttons.Any(button => ReferenceEquals(button, sender)))
+                e.CanExecuteDefault && Buttons.FirstOrDefault(button => ReferenceEquals(button, sender)) is { } item &&
+                !(item.OnePageId.GetOnePageAttribute<OnePageTypeAttribute>()?.Type is { } type &&
+                    typeof(IOnePageMenuItemWithChildren).IsAssignableFrom(type)))
             {
                 TryDismiss();
             }
@@ -261,7 +261,6 @@ namespace IVSoftware.OnePage.Portable.Clickables
         {
             lock (_presentationGate)
             {
-                if (IsClosing) return;
                 Configure<T>();
                 SetPresented(true);
             }
@@ -286,6 +285,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
             {
                 if (value)
                 {
+                    // A newer request supersedes the closing presentation normally.
+                    _presentationCompletion?.TrySetResult(true);
                     ++_presentationId;
                     _presentationCompletion = new(TaskCreationOptions.RunContinuationsAsynchronously);
                 }
@@ -300,7 +301,8 @@ namespace IVSoftware.OnePage.Portable.Clickables
         /// </summary>
         private void SelectBranch(MenuDrawerEdge edge, bool configurationChanged)
         {
-            if (_edge != edge || configurationChanged)
+            var edgeChanged = _edge != edge;
+            if (edgeChanged || configurationChanged)
             {
                 foreach (var button in Buttons)
                     if (ReferenceEquals(button.MenuDrawer, this)) button.MenuDrawer = null;
@@ -309,7 +311,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                 Buttons = FindBranch(edge)?.Annotation<MenuItems>()?.Buttons ?? Array.Empty<OPButtonImpl>();
                 foreach (var button in Buttons) button.MenuDrawer = this;
                 OnPropertyChanged(nameof(MenuConfig));
-                OnPropertyChanged(nameof(Edge));
+                if (edgeChanged) OnPropertyChanged(nameof(Edge));
                 OnPropertyChanged(nameof(Buttons));
             }
         }
