@@ -85,12 +85,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
                                 .Where(member => member.GetType().GetField(member.ToString())
                                     ?.IsDefined(typeof(OnePageIgnoreAttribute), false) != true))
                             {
-                                var opButton =
-                                    new OPButtonImpl()
-                                    {
-                                        OnePageId = item,
-                                        WidthTracksHeight = false,
-                                    };
+                                var opButton = OPButtonImpl.CreateMenuItem(item);
                                 opButton.XOP.Name = nameof(StdOnePageXElementName.menuitem);
                                 opButton.ReverseLookupXBA()?.Value = $"[{item.ToText()}]";
                                 opButton.PXOP = xop;

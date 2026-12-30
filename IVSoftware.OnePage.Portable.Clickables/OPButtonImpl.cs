@@ -7,6 +7,12 @@ namespace IVSoftware.OnePage.Portable.Clickables
 {
     partial class OPButtonImpl
     {
+        // A menu item routes through its own drawer branch. Its destination owns the tab OPID.
+        internal static OPButtonImpl CreateMenuItem(Enum destination)
+            => new OPButtonImpl(indexInTab: false) { OnePageId = destination, WidthTracksHeight = false };
+
+        private OPButtonImpl(bool indexInTab) : base(indexInTab) { }
+
         /// <summary>
         /// Retains button visibility through the existing portable notification stream.
         /// </summary>
