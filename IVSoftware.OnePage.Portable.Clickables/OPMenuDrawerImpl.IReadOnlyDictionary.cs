@@ -25,6 +25,10 @@ namespace IVSoftware.OnePage.Portable.Clickables
         [Indexer]
         public Type? this[MenuDrawerEdge key] => FindBranch(key)?.To<Type>();
 
+        [OnePageSkill("Drawer membership and canonical XOPs",
+            "A branch retains its button list and lookup scope. For an indexed OPID the drawer button participates laterally on the destination XOP.",
+            "Reuse the existing button in this tab or assign the OPID to a new one. Preserve the destination's name and parent regardless of construction order.",
+            "Let clicks ascend the canonical ancestry once. Keep TryVisit as a reentry guard. Reusable identities opt out of indexing with [DualKeyLookupIgnore].")]
         private XElement ConfigureBranch(MenuDrawerEdge edge, Type type, out bool changed)
         {
             var branch = FindBranch(edge);
