@@ -101,6 +101,7 @@ namespace IVSoftware.OnePage.Portable.Clickables
             }
             ConfigureGroups(buttons);
             _stackConfig = type;
+            if (ItemsSource is not null) ApplyItemCountVisibility();
             ApplyButtonOrientation();
             OnPropertyChanged(nameof(StackConfig));
             OnPropertyChanged(nameof(Buttons));
