@@ -74,26 +74,25 @@ namespace IVSoftware.OnePage.Portable.Clickables
             OnPropertyChanged(nameof(EffectiveGlyph));
         }
 
-        public bool IsRadioBusy => Group?.IsBusy == true;
+        public bool IsRadioBusy => Group != null && IsLocked;
 
-        internal void NotifyRadioBusy() => OnPropertyChanged(nameof(IsRadioBusy));
+        private protected override WalkQueue GestureQueue => Group?.Queue ?? base.GestureQueue;
 
         protected override void OnClicked(ClickableEventArgs e)
         {
-            if (IsRadioBusy) e.Handled = true;
-            else base.OnClicked(e);
+            base.OnClicked(e);
+            // Selection follows accepted physical input, including behind a busy peer.
+            if (Behavior == OnePageButtonBehavior.Radio && e.CanExecuteDefault) Toggle();
         }
 
         protected override void OnClickCompleted(ClickableEventArgs e)
         {
-            if (e.CanExecuteDefault) Toggle();
-            Group?.Observe(e);
+            if (Behavior == OnePageButtonBehavior.Toggle && e.CanExecuteDefault) Toggle();
         }
 
         /// <summary>Apply the button's checked action without synthesizing pointer input.</summary>
         public void Toggle()
         {
-            if (IsRadioBusy) return;
             if (Behavior == OnePageButtonBehavior.Toggle)
                 IsChecked = IsChecked != true;
             else if (Behavior == OnePageButtonBehavior.Radio)

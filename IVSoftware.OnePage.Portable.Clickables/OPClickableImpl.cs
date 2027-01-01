@@ -26,46 +26,104 @@ namespace IVSoftware.OnePage.Portable.Clickables
         public event EventHandler<ClickableEventArgs>? LongPressed;
         public event EventHandler? Released;
 
-        /// <summary>
-        /// Dispatches input while consuming clicks that follow a completed long press.
-        /// </summary>
+        /// <summary>Physical input and raw notifications run before any queued work.</summary>
         public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e)
+            => PerformClickableEvent(sender, e, null);
+
+        /// <summary>Run the platform default only after the transaction permits it.</summary>
+        public void PerformClickableEvent(IOnePageClickable sender, ClickableEventArgs e, Action? executeDefault)
         {
-            if (e.EventType == ClickableEventType.Clicked && IsLongPress)
+            var queue = GestureQueue;
+            if (!Admit(e, queue)) return;
+
+            var completion = new TaskCompletionSource<object?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            // Start registered delegates on the dispatching thread as soon as the turn opens.
+            var turn = new TaskCompletionSource<object?>();
+            var previous = queue.Reserve(completion.Task);
+            e.TrackWalk(turn.Task, completion.Task);
+            Interlocked.Increment(ref _pending);
+            IOnePageClickableSink[] sinks = Array.Empty<IOnePageClickableSink>();
+            try
             {
-                e.Handled = true;
-                return;
+                switch (e.EventType)
+                {
+                    case ClickableEventType.Pressed:
+                        WDTLongPressed.StartOrRestart();
+                        OnPressed(e);
+                        break;
+                    case ClickableEventType.Clicked:
+                        OnClicked(e);
+                        break;
+                    case ClickableEventType.LongPressed:
+                        _wdtLongPress?.Cancel();
+                        IsLongPress = true;
+                        OnLongPressed(e);
+                        break;
+                    case ClickableEventType.Released:
+                        _wdtLongPress?.Cancel();
+                        OnReleased(e);
+                        break;
+                    default:
+                        throw new NotSupportedException($"Unsupported input {e.EventType}.");
+                }
+
+                // A later click may replace a drawer or detach this button.
+                if (e.Scope != WalkScope.Self && e.CanContinueWalk) sinks = CaptureSinks(e);
             }
-
-            if (!e.TryBeginClickableWalk(this)) return;
-
-            switch (e.EventType)
+            catch (Exception ex)
             {
-                case ClickableEventType.Pressed:
-                    WDTLongPressed.StartOrRestart();
-                    OnPressed(e);
-                    break;
-                case ClickableEventType.Clicked:
-                    OnClicked(e);
-                    break;
-                case ClickableEventType.LongPressed:
-                    WDTLongPressed?.Cancel();
-                    IsLongPress = true;
-                    OnLongPressed(e);
-                    break;
-                case ClickableEventType.Released:
+                turn.TrySetCanceled();
+                if (e.EventType == ClickableEventType.Pressed && queue.Pressed == this)
+                {
+                    queue.Pressed = null;
+                    _pressed = false;
                     _wdtLongPress?.Cancel();
-                    OnReleased(e);                    
-                    break;
-                default:
-                    this.ThrowHard<NotSupportedException>($"The {e.EventType.ToFullKey()} case is not supported.");
-                    return;
+                }
+                // Even failed raw input must not let its successor jump the queue.
+                _ = DeliverAsync(ex);
+                throw;
             }
 
-            if (e.Scope != WalkScope.Self && e.CanContinueWalk)
-                WalkSinks(e);
-            if (e.EventType == ClickableEventType.Clicked)
-                OnClickCompleted(e);
+            _ = DeliverAsync();
+            // Preserve synchronous diagnostics for a fully synchronous portable walk.
+            if (completion.Task.IsFaulted) completion.Task.GetAwaiter().GetResult();
+
+            async Task DeliverAsync(Exception? failure = null)
+            {
+                try
+                {
+                    // A failed earlier gesture belongs to its caller. It cannot poison the FIFO.
+                    if (!previous.IsCompleted) await Task.WhenAny(previous);
+                    if (failure != null) return;
+                    if (base.PlatformContext is IOnePageClickable && SynchronizationContext.Current != null)
+                        await Task.Yield();
+                    turn.SetResult(null);
+                    await e.WhenWorkCompletesAsync();
+                    foreach (var sink in sinks)
+                    {
+                        if (!e.CanContinueWalk) break;
+                        sink.SinkClickableEvent(this, e);
+                        await e.WhenWorkCompletesAsync();
+                    }
+                    if (e.EventType == ClickableEventType.Clicked) OnClickCompleted(e);
+                    if (e.CanExecuteDefault) executeDefault?.Invoke();
+                    await e.WhenWorkCompletesAsync();
+                }
+                catch (Exception ex)
+                {
+                    failure = ex;
+                    // A throwing sink may already have started sibling work.
+                    try { await e.WhenWorkCompletesAsync(); }
+                    catch { /* Preserve the original walk failure. */ }
+                }
+                finally
+                {
+                    Interlocked.Decrement(ref _pending);
+                    if (failure is OperationCanceledException) completion.TrySetCanceled();
+                    else if (failure != null) completion.TrySetException(failure);
+                    else completion.TrySetResult(null);
+                }
+            }
         }
 
         protected virtual void OnClickCompleted(ClickableEventArgs e) { }
@@ -90,19 +148,14 @@ namespace IVSoftware.OnePage.Portable.Clickables
             Released?.Invoke(this, e);
         }
 
-        protected virtual void WalkSinks(ClickableEventArgs e)
+        protected virtual IOnePageClickableSink[] CaptureSinks(ClickableEventArgs e)
         {
             var route = Sinks(XOP.Attributes());
             if (e.Scope == WalkScope.Ancestors)
                 route = route.Concat(AncestorSinks());
 
             // A click can replace the displayed menu. Finish this walk on its original route.
-            var sinks = route.Where(sink => !ReferenceEquals(sink, this)).ToArray();
-            foreach (var sink in sinks)
-            {
-                sink.SinkClickableEvent(this, e);
-                if (!e.CanContinueWalk) break;
-            }
+            return route.Where(sink => !ReferenceEquals(sink, this)).ToArray();
         }
 
         private protected virtual IEnumerable<IOnePageClickableSink> AncestorSinks()
@@ -191,9 +244,10 @@ namespace IVSoftware.OnePage.Portable.Clickables
                     WDTLongPressed.EpochInitialized += (sender, e) => IsLongPress = false;
                     WDTLongPressed.RanToCompletion += (sender, _) =>
                     {
+                        if (!_pressed) return;
                         // Enter through the attached clickable just like native input so
                         // its default command can observe the completed portable walk.
-                        var source = PlatformContext as IOnePageClickable ?? this;
+                        var source = base.PlatformContext as IOnePageClickable ?? this;
                         source.PerformClickableEvent(this, new ClickableEventArgs(this, ClickableEventType.LongPressed));
                     };
                 }

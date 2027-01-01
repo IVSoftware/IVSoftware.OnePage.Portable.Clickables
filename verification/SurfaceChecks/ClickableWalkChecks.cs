@@ -10,7 +10,8 @@ using System.Xml.Linq;
 
 internal static class ClickableWalkChecks
 {
-    [OnePageWalkSinks(WalkScope.Local)]
+    // Each routing case intentionally reuses the same declarations in isolation.
+    [DualKeyLookupIgnore, OnePageWalkSinks(WalkScope.Local)]
     private enum Id
     {
         Local,

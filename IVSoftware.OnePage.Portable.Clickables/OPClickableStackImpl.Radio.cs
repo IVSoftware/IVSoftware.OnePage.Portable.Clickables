@@ -45,28 +45,11 @@ public partial class OPClickableStackImpl
         private readonly OPClickableStackImpl owner;
         private readonly Enum id;
         internal OnePageRadioAttribute Policy { get; }
-        internal bool IsBusy { get; private set; }
+        internal OPClickableImpl.WalkQueue Queue { get; } = new();
         private OPButtonImpl? selected;
 
         internal RadioGroup(OPClickableStackImpl owner, Enum id, OnePageRadioAttribute policy)
             => (this.owner, this.id, Policy) = (owner, id, policy);
-
-        // Observe the existing click's lifetime. Its caller still owns completion and errors.
-        internal void Observe(ClickableEventArgs e)
-        {
-            if (IsBusy) return;
-            var wait = e.GetAwaiter();
-            if (wait.IsCompleted) return;
-            SetBusy(true);
-            wait.OnCompleted(() => SetBusy(false));
-        }
-
-        private void SetBusy(bool busy)
-        {
-            IsBusy = busy;
-            foreach (var button in owner.Buttons.Where(b => b.Group == this))
-                button.NotifyRadioBusy();
-        }
 
         internal void Change(OPButtonImpl member, bool? value)
         {
